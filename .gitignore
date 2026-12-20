@@ -1,0 +1,11 @@
+.venv/
+build/
+dist/
+*.spec
+__pycache__/
+data/
+data-demo/
+webview/
+config.json
+prefs.json
+*.log

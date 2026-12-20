@@ -1,0 +1,147 @@
+/* =====================================================================
+   fx.css: visual modes (cute / chaos / silly / chill) and styles for
+   the extra features. Every color is still Catppuccin.
+   ===================================================================== */
+
+/* ---------------------------------------------------------- particles */
+.confetti{position:fixed;width:9px;height:14px;border-radius:3px;pointer-events:none;z-index:61;animation:fly 1.8s cubic-bezier(.2,.6,.4,1) forwards}
+.rain{position:fixed;pointer-events:none;z-index:61;font-size:28px;animation:fall 2.2s cubic-bezier(.4,0,.8,.6) forwards}
+@keyframes fall{to{transform:translate(var(--dx),calc(100vh + 80px)) rotate(var(--rot))}}
+.trail{position:fixed;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none;z-index:61;animation:trail .7s ease-out forwards}
+@keyframes trail{to{transform:scale(0) translateY(14px);opacity:0}}
+body.shake .layout{animation:shake .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translate(-2px,1px) rotate(-.3deg)}20%,80%{transform:translate(4px,-2px)}30%,50%,70%{transform:translate(-6px,2px) rotate(.4deg)}40%,60%{transform:translate(6px,-1px)}}
+
+/* ---------------------------------------------------------- CHAOS 🌀 */
+[data-fx=chaos] body{background-image:
+    radial-gradient(color-mix(in srgb,var(--ctp-mauve) 35%,transparent) 1.4px,transparent 1.5px),
+    linear-gradient(120deg,color-mix(in srgb,var(--ctp-red) 9%,transparent),color-mix(in srgb,var(--ctp-blue) 9%,transparent),color-mix(in srgb,var(--ctp-green) 9%,transparent),color-mix(in srgb,var(--ctp-peach) 9%,transparent));
+  background-size:22px 22px,400% 400%;animation:drift 14s ease-in-out infinite}
+@keyframes drift{0%,100%{background-position:0 0,0% 50%}50%{background-position:44px 22px,100% 50%}}
+[data-fx=chaos] .brand{animation:hue 5s linear infinite}
+[data-fx=chaos] .brand>div,[data-fx=chaos] .rbody h2{animation:glitch 2.6s steps(1) infinite}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+@keyframes glitch{0%,92%,100%{text-shadow:none;transform:none}
+  93%{text-shadow:-3px 0 var(--ctp-red),3px 0 var(--ctp-blue);transform:translateX(2px) skewX(-6deg)}
+  96%{text-shadow:3px 0 var(--ctp-green),-3px 0 var(--ctp-mauve);transform:translateX(-2px) skewX(5deg)}}
+[data-fx=chaos] .card:nth-child(3n){transform:rotate(-1.2deg)}
+[data-fx=chaos] .card:nth-child(3n+1){transform:rotate(.9deg)}
+[data-fx=chaos] .card:hover{transform:rotate(0) scale(1.04)}
+[data-fx=chaos] .chip:nth-child(odd){transform:rotate(-2deg)}
+[data-fx=chaos] .chip:nth-child(even){transform:rotate(1.6deg)}
+[data-fx=chaos] .stage{border-image:linear-gradient(90deg,var(--ctp-red),var(--ctp-peach),var(--ctp-yellow),var(--ctp-green),var(--ctp-blue),var(--ctp-mauve)) 1;border-radius:0}
+[data-fx=chaos] .pickbtn{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05) rotate(-1deg)}}
+[data-fx=chaos] .announcer{color:var(--ctp-red);letter-spacing:.06em;animation:glitch 1.3s steps(1) infinite}
+
+/* ---------------------------------------------------------- SILLY 🤪 */
+[data-fx=silly]{--font:"Comic Sans MS","Comic Neue","Chalkboard SE","Comic Sans",cursive,sans-serif}
+[data-fx=silly] body{background-image:radial-gradient(color-mix(in srgb,var(--ctp-yellow) 40%,transparent) 2px,transparent 2.2px),radial-gradient(color-mix(in srgb,var(--ctp-teal) 30%,transparent) 2px,transparent 2.2px);background-size:34px 34px,34px 34px;background-position:0 0,17px 17px}
+[data-fx=silly] .btn:hover,[data-fx=silly] .chip:hover,[data-fx=silly] .card:hover{animation:wobble .5s ease-in-out}
+@keyframes wobble{25%{transform:rotate(-3deg) scale(1.03)}50%{transform:rotate(3deg)}75%{transform:rotate(-1.5deg)}}
+[data-fx=silly] .cat .pupil{animation:googly 1.7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+[data-fx=silly] .cat .pupil+.pupil{animation-duration:1.1s;animation-direction:reverse}
+@keyframes googly{25%{transform:translate(2px,-2px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,2px)}}
+[data-fx=silly] .brand .cat{animation:wiggle 1.6s ease-in-out infinite}
+[data-fx=silly] .rbody h2{transform:rotate(-1deg)}
+.announcer{display:inline-block;font-weight:900;font-size:13px;color:var(--ctp-peach);background:color-mix(in srgb,var(--ctp-peach) 12%,var(--panel));border:2px dashed color-mix(in srgb,var(--ctp-peach) 55%,transparent);border-radius:999px;padding:2px 12px;margin-bottom:8px;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+[data-fx=silly] .announcer{transform:rotate(-2deg)}
+
+/* ---------------------------------------------------------- CHILL 🍵 */
+[data-fx=chill] body{background-image:none}
+[data-fx=chill] *,[data-fx=chill] *::before,[data-fx=chill] *::after{animation:none!important;transition-duration:.01s!important}
+[data-fx=chill] .btn:hover,[data-fx=chill] .card:hover,[data-fx=chill] .chip:hover,[data-fx=chill] .icon-btn:hover{transform:none}
+[data-fx=chill] .btn.primary,[data-fx=chill] .stage{box-shadow:none}
+
+@media (prefers-reduced-motion:reduce){
+  [data-fx] body,[data-fx] .brand,[data-fx] .brand>div,[data-fx] .rbody h2,[data-fx] .pickbtn,[data-fx] .cat .pupil,[data-fx] .announcer{animation:none!important}
+}
+
+/* ---------------------------------------------------------- wheel */
+.wheelwrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;gap:12px}
+.wheelbox{position:relative;width:min(380px,70vw);aspect-ratio:1}
+.wheelbox canvas{width:100%;height:100%;border-radius:50%;box-shadow:var(--shadow),0 0 0 6px var(--panel),0 0 0 9px var(--line2)}
+.wpointer{position:absolute;left:50%;top:-20px;transform:translateX(-50%);font-size:30px;color:var(--pink-2);text-shadow:0 2px 0 var(--panel)}
+.whub{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:var(--panel);border:4px solid var(--line2);display:grid;place-items:center}
+.whub .cat{width:46px;height:46px}
+.wlabel{font-weight:900;font-size:18px;min-height:26px;text-align:center}
+
+/* ---------------------------------------------------------- mystery box */
+.mystery{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:320px}
+.gift{font-size:92px;animation:giftshake .34s ease-in-out infinite}
+.gift.open{animation:pop .5s cubic-bezier(.2,1.8,.4,1)}
+@keyframes giftshake{25%{transform:rotate(-10deg) scale(1.05)}75%{transform:rotate(10deg) scale(.97)}}
+.mtxt{font-size:20px;font-weight:900}
+.mtxt b{color:var(--pink-2)}
+.mpill{display:inline-block;margin:0 6px 8px 0;padding:2px 12px;border-radius:999px;font-size:12.5px;font-weight:800;background:color-mix(in srgb,var(--lav) 14%,var(--panel));border:2px solid color-mix(in srgb,var(--lav) 50%,transparent);color:color-mix(in srgb,var(--lav) 65%,var(--text))}
+
+/* ---------------------------------------------------------- showdown */
+.sd-dlg{width:min(860px,94vw)}
+.sd-body{padding:18px 22px 22px}
+.sd-vs{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}
+.sd-card{border:3px solid var(--line);background:var(--panel2);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:6px;text-align:left;transition:transform .15s cubic-bezier(.3,1.6,.5,1),border-color .12s;animation:pop .4s cubic-bezier(.2,1.5,.4,1)}
+.sd-card:hover{transform:translateY(-4px) rotate(-.6deg);border-color:var(--pink)}
+.sd-card:active{transform:scale(.97)}
+.sd-card .thumb{width:100%;aspect-ratio:460/215;border-radius:14px}
+.sd-card b{font-size:17px;line-height:1.2}
+.sd-card .muted,.sd-card .dim{font-size:12.5px}
+.vs{font-size:30px;font-weight:900;color:var(--pink-2);animation:bob 1.4s ease-in-out infinite}
+.sd-champ{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.sd-champ .rimg{width:420px;max-width:90%;align-self:center}
+.sd-champ h2{margin:6px 0 0;font-size:26px;font-weight:900}
+
+/* ---------------------------------------------------------- trophy pop-up */
+.trophy-pop{position:fixed;right:22px;bottom:22px;z-index:70;display:flex;gap:12px;align-items:center;max-width:340px;padding:12px 16px;border-radius:20px;background:var(--panel);border:2px solid color-mix(in srgb,var(--yellow) 60%,var(--line));box-shadow:var(--shadow);animation:pop .5s cubic-bezier(.2,1.6,.4,1);transition:.35s}
+.trophy-pop.out{opacity:0;transform:translateY(20px)}
+.trophy-pop .ti{font-size:34px}
+.trophy-pop small{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:color-mix(in srgb,var(--yellow) 60%,var(--text))}
+.trophy-pop b{display:block;font-size:15px}
+.trophy-pop span:last-child{font-size:12.5px;color:var(--muted)}
+
+/* ---------------------------------------------------------- stats tab */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.tile{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column}
+.tile b{font-size:26px;font-weight:900;line-height:1.1}
+.tile span{color:var(--muted);font-weight:700;font-size:12.5px}
+.tile em{font-style:normal;color:var(--dim);font-size:11.5px;margin-top:4px}
+.charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px;margin-top:14px}
+.chartcard{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.chartcard h3{margin:0 0 10px;font-size:15px}
+.brow{display:grid;grid-template-columns:minmax(0,150px) 1fr 62px;gap:10px;align-items:center;padding:3px 4px;border-radius:8px;font-size:12.5px}
+.brow:hover{background:var(--panel2)}
+.brow .bl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.brow .bt{height:12px;position:relative}
+.brow .bt i{position:absolute;left:0;top:0;bottom:0;min-width:3px;background:var(--pink);border-radius:0 4px 4px 0}
+.brow .bv{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.trophies{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.trophy{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;border:2px dashed var(--line);color:var(--dim)}
+.trophy .ti{font-size:24px;filter:grayscale(1);opacity:.6}
+.trophy b{display:block;font-size:13px;color:var(--muted)}
+.trophy span{font-size:11.5px}
+.trophy.on{border-style:solid;border-color:color-mix(in srgb,var(--yellow) 55%,var(--line));background:color-mix(in srgb,var(--yellow) 8%,var(--panel));color:var(--muted)}
+.trophy.on .ti{filter:none;opacity:1}
+.trophy.on b{color:var(--text)}
+
+/* ---------------------------------------------------------- labels & notes */
+.labelrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.labelrow .lbl{font-size:12.5px;font-weight:800;color:var(--muted);margin-right:2px}
+.labwrap{display:inline-flex;align-items:center}
+.labwrap .tag{background:color-mix(in srgb,var(--ctp-teal) 14%,var(--panel));border-color:color-mix(in srgb,var(--ctp-teal) 45%,transparent)}
+.unlabel{border:0;background:none;color:var(--dim);font-size:11px;padding:0 4px}
+.unlabel:hover{color:var(--red)}
+.chip.addlabel{border-style:dashed;cursor:pointer;background:transparent}
+.note{display:block;width:100%;margin-top:10px;resize:vertical;font:inherit;font-size:13px;color:var(--text);background:var(--panel2);border:2px dashed var(--line);border-radius:14px;padding:8px 12px;user-select:text}
+.note:focus{outline:none;border-style:solid;border-color:var(--pink)}
+.note::placeholder{color:var(--dim)}
+
+/* ---------------------------------------------------------- no take-backs */
+.lockpill{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:800;background:color-mix(in srgb,var(--peach) 12%,var(--panel));border:2px solid color-mix(in srgb,var(--peach) 55%,transparent);color:color-mix(in srgb,var(--peach) 60%,var(--text))}
+.linkbtn{border:0;background:none;padding:0;font-weight:800;color:var(--pink-2);text-decoration:underline;text-underline-offset:2px;font-size:12px}
+
+/* ---------------------------------------------------------- game of the day */
+.banner.gotd{border-color:color-mix(in srgb,var(--peach) 50%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--peach) 12%,var(--panel)),color-mix(in srgb,var(--yellow) 10%,var(--panel)));color:var(--text)}
+.banner.gotd .gi{font-size:20px}
+
+/* ---------------------------------------------------------- help */
+.keys{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;align-items:center;font-weight:700}
+.kbd2{justify-self:start;min-width:34px;text-align:center;padding:3px 9px;border-radius:9px;background:var(--panel2);border:2px solid var(--line2);border-bottom-width:4px;font-size:12.5px;font-weight:900;color:var(--pink-2)}

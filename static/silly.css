@@ -1,0 +1,207 @@
+/* =====================================================================
+   silly.css: the cat companion, hats, fortune cookies, ask the cat,
+   the forbidden button, ducks, the secret disco and retro mode.
+   Every color is still Catppuccin.
+   ===================================================================== */
+:root{--ink:var(--ctp-text);--scan:#0000000d}
+[data-mode=dark]{--ink:var(--ctp-crust);--scan:#00000038}
+
+/* the stage-top: vibe + tune odds stay together when the row wraps */
+.vibebox{display:flex;align-items:center;gap:10px;margin-left:auto}
+
+/* ---------------------------------------------------------- 🐱 the cat */
+.top{position:relative;z-index:20}          /* so the speech bubble floats over the page */
+.catwrap{position:relative;flex:none;width:40px;height:40px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.brand .catwrap{animation:wiggle 4s ease-in-out infinite;transform-origin:50% 90%}
+.brand .catwrap .cat{animation:none;display:block;transition:scale .2s cubic-bezier(.3,1.6,.5,1)}
+.catwrap:hover .cat{scale:1.08}
+[data-fx=silly] .brand .catwrap{animation-duration:1.6s}
+[data-fx=retro] .brand .catwrap{animation-timing-function:steps(2)}
+.catwrap.petted .cat{animation:catsquish .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes catsquish{30%{scale:1.16 .84}60%{scale:.94 1.08}}
+.catwrap.grump .cat{animation:grumpshake .5s linear}
+@keyframes grumpshake{0%,100%{filter:none}15%,55%{translate:-2px 0;rotate:-7deg;filter:drop-shadow(0 0 5px var(--ctp-red))}35%,75%{translate:2px 0;rotate:7deg;filter:drop-shadow(0 0 5px var(--ctp-red))}}
+.catwrap.nap{animation:catbreathe 3.4s ease-in-out infinite}
+@keyframes catbreathe{50%{scale:1.04 .96}}
+.catwrap.nap::after{content:"💤";position:absolute;right:-13px;top:-9px;font-size:14px;pointer-events:none;animation:zzz 2.6s ease-in-out infinite}
+@keyframes zzz{0%{opacity:0;translate:-2px 6px;scale:.6}30%{opacity:1}100%{opacity:0;translate:9px -13px;scale:1.15}}
+
+/* hats sit between the ears */
+.cathat{position:absolute;left:50%;top:-7px;translate:-50% 0;rotate:-8deg;font-size:18px;line-height:1;pointer-events:none;z-index:2;font-weight:400;
+  text-transform:none;letter-spacing:0;filter:drop-shadow(0 1px 0 color-mix(in srgb,var(--ink) 25%,transparent))}
+.cathat:empty{display:none}
+.cathat svg{display:block;width:27px;height:auto}
+.cathat[data-hat=bow]{left:76%;top:-3px;rotate:22deg;font-size:15px}
+.cathat[data-hat=flower]{left:22%;top:-3px;rotate:-18deg;font-size:15px}
+.cathat[data-hat=cap]{top:-6px;font-size:19px;rotate:-12deg}
+.cathat[data-hat=tophat]{top:-12px;font-size:20px;rotate:-6deg}
+.cathat[data-hat=crown]{top:-9px;rotate:-6deg}
+.cathat[data-hat=grad]{top:-10px;font-size:19px}
+.cathat[data-hat=santa]{top:-10px;rotate:-4deg}
+.cathat[data-hat=pumpkin]{top:-8px;font-size:16px;rotate:-4deg}
+.cathat[data-hat=duck]{top:-9px;font-size:17px;rotate:0deg}
+.cathat[data-hat=disco]{top:-9px;font-size:16px;rotate:0deg;animation:hatsway 2.4s ease-in-out infinite}
+.cathat[data-hat=siren]{top:-8px;font-size:16px;rotate:0deg;animation:siren .8s steps(1) infinite}
+@keyframes hatsway{50%{rotate:10deg}}
+@keyframes siren{0%{filter:drop-shadow(0 0 6px var(--ctp-red))}50%{filter:drop-shadow(0 0 6px var(--ctp-blue))}}
+
+/* speech bubble */
+.catbubble{position:absolute;left:-6px;top:calc(100% + 15px);z-index:3;width:max-content;max-width:280px;padding:8px 13px;border-radius:16px;
+  background:var(--panel);border:2px solid var(--line2);box-shadow:var(--shadow);color:var(--text);font:800 13px/1.35 var(--font);
+  text-transform:none;letter-spacing:normal;white-space:normal;pointer-events:none;opacity:0;scale:.6;translate:0 -6px;transform-origin:26px -10px;
+  transition:opacity .18s,scale .3s cubic-bezier(.3,1.6,.5,1),translate .3s cubic-bezier(.3,1.6,.5,1)}
+.catbubble::before{content:"";position:absolute;left:20px;top:-8px;width:12px;height:12px;background:var(--panel);border-left:2px solid var(--line2);border-top:2px solid var(--line2);rotate:45deg}
+.catbubble.show{opacity:1;scale:1;translate:0 0}
+[data-fx=silly] .catbubble{rotate:-1.5deg}
+[data-fx=chaos] .catbubble{border-color:var(--ctp-red);letter-spacing:.02em}
+[data-fx=retro] .catbubble{box-shadow:4px 4px 0 var(--line2)}
+
+/* settings: the wardrobe */
+.hats{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.hatbtn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px 7px;border-radius:14px;border:2px solid var(--line);background:var(--panel);
+  font-size:11.5px;font-weight:800;color:var(--muted);transition:transform .15s cubic-bezier(.3,1.6,.5,1),border-color .12s}
+.hatbtn .hi{height:26px;display:grid;place-items:center;font-size:22px;line-height:1}
+.hatbtn .hi svg{width:30px;height:auto}
+.hatbtn:hover{border-color:var(--pink);color:var(--pink-2);transform:translateY(-2px)}
+.hatbtn.on{border-color:var(--pink);color:var(--pink-2);background:color-mix(in srgb,var(--pink) 13%,var(--panel));box-shadow:0 0 0 3px color-mix(in srgb,var(--pink) 20%,transparent)}
+.hatbtn.locked{opacity:.55;filter:grayscale(.7)}
+.hatbtn.locked:hover{transform:none;border-color:var(--line);color:var(--muted)}
+
+/* ---------------------------------------------------------- 🔴 do not press */
+.dnpgroup{display:flex;justify-content:center;padding:22px 2px 26px}
+.dnpbtn{width:86px;height:86px;border-radius:50%;border:0;color:#fff;font-weight:900;font-size:11px;line-height:1.15;letter-spacing:.05em;text-shadow:0 1px 0 #0005;
+  background:radial-gradient(circle at 36% 30%,color-mix(in srgb,var(--ctp-red) 55%,#fff) 0 12%,var(--ctp-red) 52%,color-mix(in srgb,var(--ctp-red) 72%,#000));
+  box-shadow:0 6px 0 color-mix(in srgb,var(--ctp-red) 55%,#000),0 12px 20px color-mix(in srgb,var(--ctp-red) 30%,transparent);
+  outline:3px dashed color-mix(in srgb,var(--ctp-yellow) 85%,transparent);outline-offset:7px;transition:translate .07s,box-shadow .07s,filter .15s}
+[data-mode=dark] .dnpbtn{color:var(--ctp-crust);text-shadow:0 1px 0 #fff5}
+.dnpbtn:hover{filter:brightness(1.07) saturate(1.1)}
+.dnpbtn:focus-visible{outline-style:solid;outline-color:var(--pink)}
+.dnpbtn:active{translate:0 5px;box-shadow:0 1px 0 color-mix(in srgb,var(--ctp-red) 55%,#000),0 4px 10px color-mix(in srgb,var(--ctp-red) 30%,transparent)}
+.dnpbtn.pressed{animation:dnppress .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes dnppress{25%{scale:1.08 .9}55%{scale:.96 1.05}}
+
+/* ---------------------------------------------------------- 🦆 duck parade */
+.duck{position:fixed;left:0;bottom:6px;z-index:45;padding:4px;border:0;background:none;font-size:34px;line-height:1;cursor:pointer;
+  font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;scale:-1 1;
+  animation-name:duckwalk,duckbob;animation-timing-function:linear,ease-in-out;animation-iteration-count:1,infinite;animation-fill-mode:both,none}
+.duck.rtl{scale:1;animation-name:duckwalkr,duckbob}
+.duck.baby{font-size:22px;bottom:7px}
+.duck:hover{filter:drop-shadow(0 0 7px var(--ctp-yellow))}
+.duck:focus-visible{outline:3px solid var(--ctp-yellow);outline-offset:2px;border-radius:12px}
+.duck.caught{animation-play-state:paused;opacity:0;scale:-1.9 1.9;pointer-events:none;transition:opacity .35s,scale .35s cubic-bezier(.3,1.6,.5,1)}
+.duck.rtl.caught{scale:1.9}
+@keyframes duckwalk{from{translate:-90px 0}to{translate:calc(100vw + 90px) 0}}
+@keyframes duckwalkr{from{translate:calc(100vw + 90px) 0}to{translate:-90px 0}}
+@keyframes duckbob{0%,100%{rotate:-7deg;transform:translateY(0)}50%{rotate:7deg;transform:translateY(-4px)}}
+
+/* ---------------------------------------------------------- 🪩 the secret disco */
+.disco{position:fixed;inset:0;z-index:58;pointer-events:none;overflow:hidden;background:color-mix(in srgb,var(--ctp-crust) 38%,transparent);animation:discoin .5s ease-out}
+.disco.out{animation:discoout .6s ease-in forwards}
+@keyframes discoin{from{opacity:0}}
+@keyframes discoout{to{opacity:0}}
+.disco .beams,.disco .dots{position:absolute;left:50%;top:calc(68px - 110vmax);width:220vmax;height:220vmax;margin-left:-110vmax}
+.disco .beams{opacity:.5;animation:discospin 7s linear infinite;
+  background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--ctp-pink) 70%,transparent) 0 5deg,transparent 5deg 15deg,color-mix(in srgb,var(--ctp-blue) 70%,transparent) 15deg 20deg,transparent 20deg 30deg,
+    color-mix(in srgb,var(--ctp-yellow) 70%,transparent) 30deg 35deg,transparent 35deg 45deg,color-mix(in srgb,var(--ctp-green) 70%,transparent) 45deg 50deg,transparent 50deg 60deg);
+  -webkit-mask-image:radial-gradient(circle,#000 0 8%,#0008 30%,transparent 60%);mask-image:radial-gradient(circle,#000 0 8%,#0008 30%,transparent 60%)}
+.disco .dots{animation:discospin 16s linear infinite reverse,discobeat .5s ease-out infinite;
+  background-image:radial-gradient(circle,#fffd 0 2px,transparent 2.6px),radial-gradient(circle,color-mix(in srgb,var(--ctp-pink) 85%,transparent) 0 2.4px,transparent 3px),radial-gradient(circle,color-mix(in srgb,var(--ctp-sky) 85%,transparent) 0 2px,transparent 2.6px);
+  background-size:70px 70px,110px 110px,90px 90px;background-position:0 0,35px 50px,60px 20px}
+@keyframes discospin{to{rotate:360deg}}
+@keyframes discobeat{0%{opacity:1}100%{opacity:.45}}
+.disco .ball{position:absolute;left:50%;top:0;width:90px;margin-left:-45px;padding-top:36px;text-align:center;font-size:64px;line-height:1;transform-origin:50% 0;
+  background:linear-gradient(var(--ctp-overlay1),var(--ctp-overlay1)) 50% 0/2px 40px no-repeat;filter:drop-shadow(0 0 18px #fffa);
+  animation:balldrop .8s cubic-bezier(.3,1.5,.5,1) both,ballsway 2s ease-in-out .8s infinite}
+@keyframes balldrop{from{translate:0 -150px}}
+@keyframes ballsway{0%,100%{rotate:-5deg}50%{rotate:5deg}}
+.disco .discotext{position:absolute;left:0;right:0;bottom:13vh;text-align:center;font-size:clamp(38px,7.5vw,92px);font-weight:900;letter-spacing:.08em;line-height:1;
+  color:transparent;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 5px 0 #0007);
+  background-image:linear-gradient(90deg,var(--ctp-red),var(--ctp-peach),var(--ctp-yellow),var(--ctp-green),var(--ctp-sky),var(--ctp-mauve),var(--ctp-pink),var(--ctp-red));background-size:200% 100%;
+  animation:discorainbow 2s linear infinite,discopulse .5s ease-out infinite}
+@keyframes discorainbow{to{background-position:-200% 0}}
+@keyframes discopulse{0%{scale:1.07}100%{scale:1}}
+body:has(.disco:not(.out)) .brand .catwrap{animation:catdance .5s ease-in-out infinite alternate}
+@keyframes catdance{from{rotate:-15deg;translate:0 -2px}to{rotate:15deg;translate:0 2px}}
+body:has(.disco:not(.out)) .grid .card:nth-child(odd),body:has(.disco:not(.out)) .sl:nth-child(odd){animation:discobop .5s ease-in-out infinite alternate}
+body:has(.disco:not(.out)) .grid .card:nth-child(even),body:has(.disco:not(.out)) .sl:nth-child(even){animation:discobop .5s ease-in-out infinite alternate-reverse}
+@keyframes discobop{from{translate:0 -4px}to{translate:0 4px}}
+
+/* ---------------------------------------------------------- 🥠 fortune cookie */
+.cookie{position:relative;height:112px;flex:none}
+.cookie .ck{position:absolute;left:50%;top:50%;translate:-50% -50%;font-size:78px;line-height:1;
+  transition:translate .55s cubic-bezier(.2,1.4,.4,1),rotate .55s cubic-bezier(.2,1.4,.4,1),opacity .25s}
+.cookie .ck:first-child{animation:cookiewobble .3s ease-in-out infinite}
+.cookie .crumb{opacity:0}
+.cookie .crumb.l{clip-path:inset(0 50% 0 0)}
+.cookie .crumb.r{clip-path:inset(0 0 0 50%)}
+.cookie.crack .ck:first-child{opacity:0;animation:none}
+.cookie.crack .crumb{opacity:1}
+.cookie.crack .crumb.l{translate:calc(-50% - 62px) -36%;rotate:-26deg}
+.cookie.crack .crumb.r{translate:calc(-50% + 62px) -36%;rotate:26deg}
+@keyframes cookiewobble{25%{rotate:-7deg}75%{rotate:7deg}}
+.paper{align-self:center;width:min(360px,100%);padding:14px 18px 11px;border-radius:6px;text-align:center;
+  background:color-mix(in srgb,var(--ctp-rosewater) 14%,var(--panel));border:2px dashed var(--line2);box-shadow:0 4px 0 var(--line);
+  opacity:0;scale:.08 1;transition:scale .55s cubic-bezier(.2,1.3,.4,1),opacity .2s}
+.paper.open{opacity:1;scale:1}
+.paper p{margin:0 0 8px;font-size:16px;font-weight:800;line-height:1.4}
+.paper .lucky{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.03em}
+
+/* ---------------------------------------------------------- 🔮 ask the cat */
+.askout{min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center}
+.askout .muted{font-weight:700;font-size:13px}
+.orb{font-size:66px;line-height:1;filter:drop-shadow(0 6px 18px color-mix(in srgb,var(--ctp-mauve) 50%,transparent));animation:orbfloat 3s ease-in-out infinite}
+.orb.shaking{animation:orbshake .16s linear infinite;filter:drop-shadow(0 0 26px color-mix(in srgb,var(--ctp-mauve) 85%,transparent)) brightness(1.15)}
+@keyframes orbfloat{50%{translate:0 -7px}}
+@keyframes orbshake{25%{translate:-3px 1px;rotate:-4deg}75%{translate:3px -1px;rotate:4deg}}
+.answer{max-width:400px;font-size:18px;font-weight:900;color:var(--pink-2);animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+
+/* ---------------------------------------------------------- 🐾 let the cat decide */
+.catdecide{grid-column:1/-1;display:flex;justify-content:center;margin-top:-4px}
+.sl.paw{position:relative;border-color:var(--pink);transform:translateY(-6px) rotate(-.8deg);box-shadow:0 0 0 4px color-mix(in srgb,var(--pink) 28%,transparent),var(--shadow)}
+.sl.paw::after{content:"🐾";position:absolute;top:8px;right:10px;font-size:26px;filter:drop-shadow(0 2px 4px #0005);animation:pop .22s cubic-bezier(.2,1.6,.4,1)}
+
+/* ---------------------------------------------------------- 📊 stats: cat-sona, fun facts, leaderboard */
+.funrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px;align-items:start}
+.sona{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.sona h3{align-self:stretch;text-align:left}
+.sona-ic{font-size:62px;line-height:1.15;animation:bob 3s ease-in-out infinite}
+.sona b{font-size:18px;color:var(--pink-2)}
+.sona p{margin:2px 0 10px;max-width:300px;color:var(--muted);font-weight:700}
+.facts .fact{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:7px 0;border-bottom:2px dotted var(--line);font-size:13px;font-weight:700;user-select:text}
+.facts .fact:last-child{border-bottom:0}
+.facts .fact span:first-child{font-size:17px;line-height:1.2}
+.board .lb{display:grid;grid-template-columns:30px 1fr auto auto;gap:10px;align-items:center;padding:6px 8px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:800}
+.board .lb:hover{background:var(--panel2)}
+.board .lb .rk{text-align:center}
+.board .lb .nm{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board .lb .r{color:var(--pink-2);font-variant-numeric:tabular-nums}
+.board .lb .dim{font-size:12px;font-variant-numeric:tabular-nums}
+
+/* ---------------------------------------------------------- 🕹️ retro mode */
+.spark.pxl{width:8px;height:8px;margin:-4px 0 0 -4px;font-size:0;border-radius:0;animation:fly .9s steps(7) forwards}
+.spark.pxltxt{font:900 17px/1 ui-monospace,"Cascadia Mono",Consolas,monospace;color:var(--ctp-yellow);text-shadow:2px 2px 0 var(--ink);animation:fly 1.2s steps(10) forwards}
+[data-fx=retro]{--font:ui-monospace,"Cascadia Mono","Cascadia Code",Consolas,"Lucida Console","Courier New",monospace}
+[data-fx=retro] body{font-size:13px;font-variant-ligatures:none;
+  background-image:linear-gradient(color-mix(in srgb,var(--pink) 11%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--pink) 11%,transparent) 1px,transparent 1px);background-size:16px 16px}
+[data-fx=retro] body::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 2px,var(--scan) 2px 3px)}
+[data-fx=retro] *,[data-fx=retro] *::before,[data-fx=retro] *::after{border-radius:0!important}
+[data-fx=retro] .wheelbox canvas,[data-fx=retro] .whub,[data-fx=retro] .dnpbtn{border-radius:50%!important}
+[data-fx=retro] .btn,[data-fx=retro] .icon-btn,[data-fx=retro] .chip,[data-fx=retro] .card,[data-fx=retro] .sl,[data-fx=retro] .chartcard,[data-fx=retro] .seg,[data-fx=retro] .hatbtn{box-shadow:3px 3px 0 var(--line2)}
+[data-fx=retro] .btn.primary{box-shadow:4px 4px 0 color-mix(in srgb,var(--pink) 55%,var(--ink))}
+[data-fx=retro] .stage,[data-fx=retro] dialog{box-shadow:6px 6px 0 color-mix(in srgb,var(--pink) 35%,var(--line2))}
+[data-fx=retro] .btn:active,[data-fx=retro] .icon-btn:active,[data-fx=retro] .chip:active{translate:3px 3px;box-shadow:0 0 0 transparent}
+[data-fx=retro] .card:hover,[data-fx=retro] .sl:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--pink)}
+[data-fx=retro] .brand>div{text-transform:uppercase;letter-spacing:.05em}
+[data-fx=retro] .brand small::after{content:"_";animation:blink 1s steps(1) infinite}
+[data-fx=retro] .pickbtn .kbd{animation:blink 1.2s steps(1) infinite}
+[data-fx=retro] .announcer{border-style:solid;letter-spacing:.08em;text-transform:uppercase}
+[data-fx=retro] .rbody h2{letter-spacing:.02em}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------------------------------------------------------- calm it down when asked */
+@media (prefers-reduced-motion:reduce){
+  .brand .catwrap,.catwrap.nap,.catwrap.nap::after,.cathat,.orb,.sona-ic,.cookie .ck,.disco *,
+  [data-fx=retro] .brand small::after,[data-fx=retro] .pickbtn .kbd{animation:none!important}
+  .cookie .ck,.paper,.catbubble{transition:none}
+  body:has(.disco) .card,body:has(.disco) .sl{animation:none!important}
+}

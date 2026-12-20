@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steam Game Picker</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/fx.css">
+<link rel="stylesheet" href="/static/plus.css">
+<link rel="stylesheet" href="/static/brain.css">
+<link rel="stylesheet" href="/static/silly.css">
+<link rel="stylesheet" href="/static/sillier.css">
+<link rel="stylesheet" href="/static/toybox.css">
+<script>
+/* Catppuccin palettes — https://catppuccin.com/palette */
+const CTP = {
+  latte:     {rosewater:"#dc8a78",flamingo:"#dd7878",pink:"#ea76cb",mauve:"#8839ef",red:"#d20f39",maroon:"#e64553",peach:"#fe640b",yellow:"#df8e1d",green:"#40a02b",teal:"#179299",sky:"#04a5e5",sapphire:"#209fb5",blue:"#1e66f5",lavender:"#7287fd",text:"#4c4f69",subtext1:"#5c5f77",subtext0:"#6c6f85",overlay2:"#7c7f93",overlay1:"#8c8fa1",overlay0:"#9ca0b0",surface2:"#acb0be",surface1:"#bcc0cc",surface0:"#ccd0da",base:"#eff1f5",mantle:"#e6e9ef",crust:"#dce0e8"},
+  frappe:    {rosewater:"#f2d5cf",flamingo:"#eebebe",pink:"#f4b8e4",mauve:"#ca9ee6",red:"#e78284",maroon:"#ea999c",peach:"#ef9f76",yellow:"#e5c890",green:"#a6d189",teal:"#81c8be",sky:"#99d1db",sapphire:"#85c1dc",blue:"#8caaee",lavender:"#babbf1",text:"#c6d0f5",subtext1:"#b5bfe2",subtext0:"#a5adce",overlay2:"#949cbb",overlay1:"#838ba7",overlay0:"#737994",surface2:"#626880",surface1:"#51576d",surface0:"#414559",base:"#303446",mantle:"#292c3c",crust:"#232634"},
+  macchiato: {rosewater:"#f4dbd6",flamingo:"#f0c6c6",pink:"#f5bde6",mauve:"#c6a0f6",red:"#ed8796",maroon:"#ee99a0",peach:"#f5a97f",yellow:"#eed49f",green:"#a6da95",teal:"#8bd5ca",sky:"#91d7e3",sapphire:"#7dc4e4",blue:"#8aadf4",lavender:"#b7bdf8",text:"#cad3f5",subtext1:"#b8c0e0",subtext0:"#a5adcb",overlay2:"#939ab7",overlay1:"#8087a2",overlay0:"#6e738d",surface2:"#5b6078",surface1:"#494d64",surface0:"#363a4f",base:"#24273a",mantle:"#1e2030",crust:"#181926"},
+  mocha:     {rosewater:"#f5e0dc",flamingo:"#f2cdcd",pink:"#f5c2e7",mauve:"#cba6f7",red:"#f38ba8",maroon:"#eba0ac",peach:"#fab387",yellow:"#f9e2af",green:"#a6e3a1",teal:"#94e2d5",sky:"#89dceb",sapphire:"#74c7ec",blue:"#89b4fa",lavender:"#b4befe",text:"#cdd6f4",subtext1:"#bac2de",subtext0:"#a6adc8",overlay2:"#9399b2",overlay1:"#7f849c",overlay0:"#6c7086",surface2:"#585b70",surface1:"#45475a",surface0:"#313244",base:"#1e1e2e",mantle:"#181825",crust:"#11111b"},
+};
+const FLAVOR_NAME = {latte:"Latte", frappe:"Frappé", macchiato:"Macchiato", mocha:"Mocha"};
+const ACCENTS = ["rosewater","flamingo","pink","mauve","red","maroon","peach","yellow","green","teal","sky","sapphire","blue","lavender"];
+const DEFAULT_THEME = {mode:"light", dark:"mocha", accent:"pink"};
+let THEME = DEFAULT_THEME;
+function isDark(t) { return t.mode === "dark" || (t.mode === "system" && matchMedia("(prefers-color-scheme: dark)").matches); }
+function applyTheme(t) {
+  THEME = Object.assign({}, DEFAULT_THEME, t || {});
+  const flavor = isDark(THEME) ? (CTP[THEME.dark] ? THEME.dark : "mocha") : "latte";
+  const pal = CTP[flavor], root = document.documentElement;
+  for (const [k, v] of Object.entries(pal)) root.style.setProperty("--ctp-" + k, v);
+  const a = ACCENTS.includes(THEME.accent) ? THEME.accent : "pink";
+  root.style.setProperty("--pink", pal[a]);
+  root.style.setProperty("--lav", pal[a === "mauve" ? "pink" : "mauve"]);
+  root.dataset.mode = flavor === "latte" ? "light" : "dark";
+  root.dataset.flavor = flavor;
+  try { localStorage.setItem("theme", JSON.stringify(THEME)); } catch {}
+}
+// apply before first paint so there's no flash of the wrong theme
+try { applyTheme(JSON.parse(localStorage.getItem("theme") || "null")); } catch { applyTheme(); }
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="cat" viewBox="0 0 64 64">
+    <path d="M10 26 L12 6 L26 17 Q32 15.5 38 17 L52 6 L54 26 Q58 33 56 41 Q52 57 32 57 Q12 57 8 41 Q6 33 10 26Z" style="fill:var(--cat-face);stroke:var(--cat-line)" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M14.5 13 L15.5 22 L21.5 17.5Z M49.5 13 L48.5 22 L42.5 17.5Z" style="fill:var(--cat-blush)"/>
+    <circle class="look" cx="22" cy="35" r="3.3" style="fill:var(--cat-line)"/><circle class="look" cx="42" cy="35" r="3.3" style="fill:var(--cat-line)"/>
+    <circle class="look" cx="23.2" cy="33.8" r="1.1" style="fill:var(--cat-face)"/><circle class="look" cx="43.2" cy="33.8" r="1.1" style="fill:var(--cat-face)"/>
+    <path d="M27 41.5 Q29.5 45 32 41.5 Q34.5 45 37 41.5" fill="none" style="stroke:var(--cat-line)" stroke-width="2.6" stroke-linecap="round"/>
+    <ellipse cx="15.5" cy="42" rx="4" ry="2.4" style="fill:var(--cat-blush)" opacity=".6"/><ellipse cx="48.5" cy="42" rx="4" ry="2.4" style="fill:var(--cat-blush)" opacity=".6"/>
+  </symbol>
+  <symbol id="cat-silly" viewBox="0 0 64 64">
+    <path d="M10 26 L12 6 L26 17 Q32 15.5 38 17 L52 6 L54 26 Q58 33 56 41 Q52 57 32 57 Q12 57 8 41 Q6 33 10 26Z" style="fill:var(--cat-face);stroke:var(--cat-line)" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M14.5 13 L15.5 22 L21.5 17.5Z M49.5 13 L48.5 22 L42.5 17.5Z" style="fill:var(--cat-blush)"/>
+    <circle cx="21" cy="33" r="7.5" fill="#fff" style="stroke:var(--cat-line)" stroke-width="2"/><circle cx="43" cy="34" r="6" fill="#fff" style="stroke:var(--cat-line)" stroke-width="2"/>
+    <circle class="pupil" cx="23" cy="35.5" r="3.2" style="fill:var(--cat-line)"/><circle class="pupil" cx="41" cy="32.5" r="2.6" style="fill:var(--cat-line)"/>
+    <path d="M26 44 Q32 50 38 44" fill="none" style="stroke:var(--cat-line)" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M30 46.5 Q32 53 35 46.5Z" style="fill:var(--ctp-red);stroke:var(--cat-line)" stroke-width="1.6"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-3 3.8M6.2 6.3C3.8 8 2.5 12 2.5 12S6 19 12 19c1.8 0 3.3-.5 4.6-1.2M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-three" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="3" y="6" width="5" height="12" rx="2"/><rect x="9.5" y="6" width="5" height="12" rx="2"/><rect x="16" y="6" width="5" height="12" rx="2"/></symbol>
+  <symbol id="i-lib" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 4v16M9 4v16M14 4l5 16"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="6" cy="10" r="2.2"/><circle cx="10" cy="6.5" r="2.2"/><circle cx="14" cy="6.5" r="2.2"/><circle cx="18" cy="10" r="2.2"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="brand"><svg class="cat"><use href="#cat"/></svg><div>Game Picker<small>what should we play? :3</small></div></div>
+  <div class="seg" id="sourceSeg">
+    <button data-v="all">All games<span class="n" id="nAll"></span></button>
+    <button data-v="installed">Installed<span class="n" id="nInst"></span></button>
+    <button data-v="notinstalled">Not installed<span class="n" id="nNot"></span></button>
+  </div>
+  <div class="spacer"></div>
+  <div class="search"><svg><use href="#i-search"/></svg><input id="q" placeholder="Search your games…" autocomplete="off"></div>
+  <button class="icon-btn theme-btn" id="fxBtn" title="Visual mode"><span>🌸</span></button>
+  <button class="icon-btn theme-btn" id="soundBtn" title="Sound effects"><span>🔊</span></button>
+  <button class="icon-btn theme-btn" id="themeBtn" title="Light / dark mode"><span></span></button>
+  <button class="icon-btn" id="refreshBtn" title="Reload library from Steam"><svg><use href="#i-refresh"/></svg></button>
+  <button class="icon-btn" id="settingsBtn" title="Settings"><svg><use href="#i-gear"/></svg></button>
+</header>
+
+<div class="layout">
+  <aside id="filters">
+    <div class="fgroup">
+      <div class="fhead">Filters<span class="spacer"></span><button class="clr" id="resetAll">Reset all</button></div>
+      <div class="muted" id="matchLine" style="font-size:13px;font-weight:700"></div>
+      <div class="hint">Filters decide what's <b>in the hat</b>. Votes &amp; the mixer decide the <b>odds</b>.</div>
+    </div>
+    <div class="fgroup"><div class="fhead">Type</div><div class="chips" id="fType"></div></div>
+    <div class="fgroup">
+      <div class="fhead">Hours played<span class="spacer"></span><button class="clr" data-clear="play">Clear</button></div>
+      <div class="chips" id="fPlayPresets"></div>
+      <div class="row" style="margin-top:9px"><input class="num" id="playMin" type="number" min="0" step="0.5" placeholder="Min h"><span class="sep">–</span><input class="num" id="playMax" type="number" min="0" step="0.5" placeholder="Max h"></div>
+    </div>
+    <div class="fgroup"><div class="fhead">Last played</div><div class="chips" id="fLast"></div></div>
+    <div class="fgroup">
+      <div class="fhead">Tags<span class="spacer"></span><span class="mode" data-mode="tags"><button data-m="any">ANY</button><button data-m="all">ALL</button></span><button class="clr" data-clear="tags">Clear</button></div>
+      <input class="mini-search" data-search="tags" placeholder="Find a tag…">
+      <div class="chips" id="fTags"></div>
+      <div class="hint">Click once to require ♥, twice to exclude ✕.</div>
+    </div>
+    <div class="fgroup">
+      <div class="fhead">Genres<span class="spacer"></span><span class="mode" data-mode="genres"><button data-m="any">ANY</button><button data-m="all">ALL</button></span><button class="clr" data-clear="genres">Clear</button></div>
+      <div class="chips" id="fGenres"></div>
+    </div>
+    <div class="fgroup">
+      <div class="fhead">Features<span class="spacer"></span><span class="mode" data-mode="cats"><button data-m="any">ANY</button><button data-m="all">ALL</button></span><button class="clr" data-clear="cats">Clear</button></div>
+      <input class="mini-search" data-search="cats" placeholder="Co-op, controller, VR…">
+      <div class="chips" id="fCats"></div>
+    </div>
+    <div class="fgroup" id="labGroup">
+      <div class="fhead">My labels<span class="spacer"></span><button class="clr" data-clear="labels">Clear</button></div>
+      <div class="chips" id="fLabels"></div>
+    </div>
+    <div class="fgroup" id="colGroup">
+      <div class="fhead">Steam collections<span class="spacer"></span><button class="clr" data-clear="cols">Clear</button></div>
+      <div class="chips" id="fCols"></div>
+    </div>
+    <div class="fgroup"><div class="fhead">Game length</div><div class="chips" id="fLength"></div><div class="hint">How long it typically takes players.</div></div>
+    <div class="fgroup">
+      <div class="fhead">Reviews</div>
+      <div class="row"><input type="range" id="revMin" min="0" max="95" step="5"><span id="revMinLbl" style="width:70px;text-align:right;font-weight:800" class="muted"></span></div>
+      <div class="row" style="margin-top:6px"><span class="muted" style="flex:none;font-size:12.5px;font-weight:700">At least</span><input class="num" id="revCount" type="number" min="0" step="100" placeholder="0"><span class="muted" style="flex:none;font-size:12.5px;font-weight:700">reviews</span></div>
+    </div>
+    <div class="fgroup">
+      <div class="fhead">Release year</div>
+      <div class="row"><input class="num" id="yearMin" type="number" placeholder="From"><span class="sep">–</span><input class="num" id="yearMax" type="number" placeholder="To"></div>
+    </div>
+    <div class="fgroup">
+      <div class="fhead">Install size</div>
+      <div class="row"><span class="muted" style="flex:none;font-size:12.5px;font-weight:700">Up to</span><input class="num" id="sizeMax" type="number" min="0" step="1" placeholder="any"><span class="muted" style="flex:none;font-size:12.5px;font-weight:700">GB</span></div>
+    </div>
+    <div class="fgroup">
+      <div class="fhead">More</div>
+      <label class="toggle"><input type="checkbox" id="favOnly"><span class="sw"></span>Favorites only</label>
+      <label class="toggle"><input type="checkbox" id="readyOnly"><span class="sw"></span>Ready to play (no update pending)</label>
+      <label class="toggle"><input type="checkbox" id="freeOnly"><span class="sw"></span>Free-to-play only</label>
+      <label class="toggle"><input type="checkbox" id="showHidden"><span class="sw"></span>Include games I've hidden</label>
+    </div>
+    <div class="fgroup">
+      <div class="fhead">Saved filter presets</div>
+      <div class="presets" id="presets"></div>
+      <button class="btn small full" id="savePreset" style="margin-top:8px">Save current filters…</button>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div id="banners"></div>
+    <section class="stage">
+      <div class="stage-top">
+        <button class="btn primary pickbtn" id="pickBtn"><svg><use href="#i-paw"/></svg>Pick a game! <span class="kbd">Space</span></button>
+        <button class="btn" id="pick3Btn"><svg><use href="#i-three"/></svg>Give me 3</button>
+        <button class="btn" id="mysteryBtn" title="Rolls a surprise theme, then picks a game from it (M)">🎁 Mystery box</button>
+        <button class="btn" id="showdownBtn" title="8 games enter, 1 game leaves (S)">⚔️ Showdown</button>
+        <div class="vibebox">
+          <span class="lbl">Vibe</span>
+          <select class="sel" id="vibe"></select>
+          <button class="btn" id="mixBtn"><svg><use href="#i-sliders"/></svg>Tune odds</button>
+        </div>
+      </div>
+      <div class="mixer" id="mixer"></div>
+      <div class="result" id="result"></div>
+    </section>
+
+    <section class="browse">
+      <div class="btop">
+        <button class="tab on" data-tab="matches">Games<span class="n" id="tMatch"></span></button>
+        <button class="tab" data-tab="odds">Odds</button>
+        <button class="tab" data-tab="taste">My taste<span class="n" id="tTaste"></span></button>
+        <button class="tab" data-tab="history">History<span class="n" id="tHist"></span></button>
+        <button class="tab" data-tab="hidden">Hidden<span class="n" id="tHid"></span></button>
+        <button class="tab" data-tab="stats">Stats &amp; trophies<span class="n" id="tAch"></span></button>
+        <div class="spacer"></div>
+        <span class="muted" style="font-size:12.5px;font-weight:800" id="sortLbl">Sort</span>
+        <select class="sel" id="sort">
+          <option value="odds">Best odds</option>
+          <option value="name">Name</option>
+          <option value="most">Most played</option>
+          <option value="least">Least played</option>
+          <option value="recent">Recently played</option>
+          <option value="stale">Longest since played</option>
+          <option value="rating">Review score</option>
+          <option value="newest">Newest release</option>
+          <option value="oldest">Oldest release</option>
+          <option value="size">Install size</option>
+        </select>
+      </div>
+      <div id="list"></div>
+    </section>
+  </main>
+</div>
+
+<dialog id="settings">
+  <div class="dh"><svg class="cat"><use href="#cat"/></svg><h3>Settings</h3><button class="icon-btn" data-close>✕</button></div>
+  <div class="db">
+    <div class="field">
+      <label>Theme</label>
+      <div class="seg" id="sMode"><button data-v="light">☀️ Light</button><button data-v="dark">🌙 Dark</button><button data-v="system">💻 Match Windows</button></div>
+      <div class="sublabel">Dark flavor</div>
+      <div class="flavors" id="sFlavor"></div>
+      <div class="sublabel">Accent color</div>
+      <div class="swatches" id="sAccent"></div>
+      <div class="hint">All themes are <b>Catppuccin</b>: Latte for light mode, plus your choice of dark flavor. Changes apply right away.</div>
+    </div>
+    <div class="field">
+      <label>Steam account</label>
+      <select class="sel num" id="sUser"></select>
+      <input class="num" id="sCustomId" style="margin-top:8px;display:none" placeholder="Steam ID, custom URL name, or profile link">
+      <div class="hint">Accounts that have signed in to Steam on this PC show up here automatically.</div>
+    </div>
+    <div class="field">
+      <label>Steam Web API key <span class="dim">(recommended)</span></label>
+      <input class="num" id="sKey" type="password" placeholder="32-character key" autocomplete="off">
+      <div class="hint">Lets the app see <b>every</b> game you own, not just installed ones. Get a free key at
+        <a href="#" data-ext="apikey">steamcommunity.com/dev/apikey</a> (any domain name works, e.g. <i>localhost</i>).
+        It stays on this PC. <span id="sKeyState"></span></div>
+      <div class="hint">No key? The app falls back to your public profile, which only works if your Steam privacy setting for “Game details” is Public.</div>
+    </div>
+    <div class="field">
+      <label>Steam folder</label>
+      <input class="num" id="sPath">
+      <div class="hint">Leave empty to detect it automatically. Extra library drives are found on their own.</div>
+    </div>
+    <div class="field">
+      <label>Smart learning</label>
+      <label class="toggle"><input type="checkbox" id="sLearn"><span class="sw"></span>Learn from what I skip and play (games and their tags)</label>
+    </div>
+    <div class="field">
+      <label>Start fresh</label>
+      <div class="row" style="flex-wrap:wrap">
+        <button class="btn small danger" data-clear-what="history">🧹 Clear history</button>
+        <button class="btn small danger" data-clear-what="votes">🧹 Clear votes</button>
+        <button class="btn small danger" data-clear-what="learning">🧹 Forget what it learned</button>
+        <button class="btn small danger" data-clear-what="played">🧹 Clear play log</button>
+        <button class="btn small danger" data-clear-what="queue">🧹 Clear queue</button>
+        <button class="btn small danger" data-clear-what="labels">🧹 Clear labels &amp; notes</button>
+        <button class="btn small danger" data-clear-what="trophies">🧹 Reset trophies &amp; stats</button>
+      </div>
+      <div class="hint">Click twice to confirm. Each one only clears its own thing; favorites and hidden games are kept.</div>
+      <div class="row" style="margin-top:8px"><button class="btn small danger" data-clear-what="everything">💥 Reset everything</button></div>
+      <div class="hint">Wipes votes, history, learning (matchups, ratings and auto-tune too), play log, queue, labels, notes, favorites, hidden games, saved vibes, trophies and stats. Keeps your Steam account, API key, theme, visual mode and your cat’s name and hat. Tip: <b>Export backup</b> first!</div>
+    </div>
+    <div class="field">
+      <label>Fun stuff</label>
+      <div class="sublabel" style="margin-top:0">Visual mode <span class="dim">(only changes the look, never the odds)</span></div>
+      <div class="seg" id="sFx"></div>
+      <div class="sublabel">Spin animation</div>
+      <div class="seg" id="sSpin"><button data-v="reel">🎰 Reel</button><button data-v="wheel">🎡 Wheel</button><button data-v="instant">⚡ Instant</button></div>
+      <div class="sublabel">Sound effects</div>
+      <div class="row"><label class="toggle" style="flex:none"><input type="checkbox" id="sSound"><span class="sw"></span>On</label><input type="range" id="sVolume" min="0" max="100" step="5"></div>
+      <div class="sublabel">No take-backs</div>
+      <div class="row"><label class="toggle" style="flex:none"><input type="checkbox" id="sCommit"><span class="sw"></span>After a pick, lock rerolls for</label><input class="num" id="sCommitMin" type="number" min="1" max="240" style="width:80px"><span class="muted" style="font-weight:700">min</span></div>
+      <div class="hint">For when you're too indecisive: once a game is picked, you have to give it a go first :3</div>
+    </div>
+    <div class="field">
+      <label>Backup</label>
+      <div class="row" style="flex-wrap:wrap"><button class="btn small" id="exportBtn">📦 Export backup</button><button class="btn small" id="importBtn">📥 Import backup</button><input type="file" id="importFile" accept=".json,application/json" style="display:none"></div>
+      <div class="hint">Saves your votes, vibes, labels, notes, favorites, history and trophies to a file in Downloads.</div>
+    </div>
+    <div class="field" id="sInfo"></div>
+  </div>
+  <div class="df"><span class="err" id="sErr"></span><button class="btn ghost" data-close>Cancel</button><button class="btn primary" id="sSave">Save</button></div>
+</dialog>
+
+<dialog id="nameDlg" style="width:min(420px,92vw)">
+  <form method="dialog">
+    <div class="dh"><svg class="cat"><use href="#cat"/></svg><h3 id="nameTitle">Name it</h3></div>
+    <div class="db"><div class="field"><label>Name</label><input class="num" id="nameInput" maxlength="60" required></div></div>
+    <div class="df"><button class="btn ghost" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok">Save</button></div>
+  </form>
+</dialog>
+
+<dialog id="showdown" class="sd-dlg">
+  <div class="dh"><svg class="cat"><use href="#cat"/></svg><h3 id="sdTitle">Showdown</h3><button class="icon-btn" data-sd-close>✕</button></div>
+  <div class="sd-body" id="sdBody"></div>
+</dialog>
+
+<dialog id="helpDlg" style="width:min(520px,92vw)">
+  <div class="dh"><svg class="cat"><use href="#cat"/></svg><h3>Keyboard shortcuts</h3><button class="icon-btn" data-help-close>✕</button></div>
+  <div class="db"><div class="keys">
+    <span class="kbd2">Space</span><span>Pick a game</span>
+    <span class="kbd2">3</span><span>Give me 3 choices</span>
+    <span class="kbd2">M</span><span>Mystery box</span>
+    <span class="kbd2">S</span><span>Showdown</span>
+    <span class="kbd2">↑ / ↓</span><span>Vote on the current game</span>
+    <span class="kbd2">P</span><span>“I played it!”</span>
+    <span class="kbd2">F</span><span>Cycle visual mode (cute, chaos, silly, chill, retro)</span>
+    <span class="kbd2">D</span><span>Toggle dark mode</span>
+    <span class="kbd2">/</span><span>Search</span>
+    <span class="kbd2">?</span><span>This help</span>
+  </div></div>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script src="/static/app.js"></script>
+<script src="/static/fx.js"></script>
+<script src="/static/extras.js"></script>
+<script src="/static/plus.js"></script>
+<script src="/static/brain.js"></script>
+<script src="/static/silly.js"></script>
+<script src="/static/sillier.js"></script>
+<script src="/static/toybox.js"></script>
+<script>init().catch(e => { document.body.innerHTML = `<div style="padding:40px;font-weight:800">Couldn't start :( ${esc(e.message)}</div>`; });</script>
+</body>
+</html>

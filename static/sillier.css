@@ -1,0 +1,55 @@
+/* sillier.css: stickers, the cat's eyes, secret-word tricks and the peeking cat */
+
+/* 👀 eyes follow the mouse (the vars are set on the top-left cat only) */
+.cat .look{transform:translate(var(--ex,0px),var(--ey,0px));transition:transform .12s ease-out}
+
+/* 🤫 secret-word tricks */
+.catwrap.zoom .cat{animation:catzoom .9s cubic-bezier(.3,1.5,.5,1)}
+@keyframes catzoom{0%{translate:-60px 0;scale:.6}40%{translate:6px -10px;scale:1.15 .9}70%{translate:0 0;scale:.95 1.05}}
+.catwrap.boop .cat{animation:catboop .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes catboop{30%{scale:.82 .9;translate:0 2px}65%{scale:1.1}}
+
+/* 🎟️ sticker drop */
+.stickerdrop{position:fixed;left:50%;top:78px;z-index:62;translate:-50% 0;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 12px;cursor:pointer;
+  background:var(--panel);border:2px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);animation:stickerin .6s cubic-bezier(.2,1.6,.4,1)}
+.stickerdrop.out{animation:stickerout .5s ease-in forwards}
+.stickerdrop .stk{font-size:34px;line-height:1;filter:drop-shadow(0 3px 0 var(--line2));rotate:-8deg;animation:stkwiggle 1.2s ease-in-out infinite}
+.stickerdrop small{display:block;font-size:11.5px;font-weight:800;color:var(--muted)}
+.stickerdrop b{font-size:15px;margin-right:8px}
+.rar{font-size:11px;font-weight:900;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--rc) 18%,var(--panel));color:color-mix(in srgb,var(--rc) 70%,var(--text));border:1.5px solid color-mix(in srgb,var(--rc) 45%,transparent)}
+.r-c{--rc:var(--ctp-overlay2)} .r-r{--rc:var(--ctp-blue)} .r-l{--rc:var(--ctp-yellow)}
+.stickerdrop.r-l{border-color:var(--ctp-yellow);box-shadow:0 0 0 4px color-mix(in srgb,var(--ctp-yellow) 25%,transparent),var(--shadow)}
+.stickerdrop.r-r{border-color:color-mix(in srgb,var(--ctp-blue) 60%,var(--line2))}
+@keyframes stickerin{from{translate:-50% -40px;rotate:-12deg;opacity:0;scale:.7}}
+@keyframes stickerout{to{translate:-50% -30px;opacity:0;scale:.9}}
+@keyframes stkwiggle{50%{rotate:8deg}}
+
+/* album in the Stats tab */
+.album{margin-top:14px}
+.stickers{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.stkcard{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px 8px;border-radius:16px;text-align:center;
+  background:color-mix(in srgb,var(--rc) 9%,var(--panel));border:2px solid color-mix(in srgb,var(--rc) 45%,var(--line))}
+.stkcard .stk{font-size:30px;line-height:1.1;filter:drop-shadow(0 2px 0 color-mix(in srgb,var(--rc) 40%,transparent))}
+.stkcard:not(.missing):hover .stk{animation:stkwiggle .6s ease-in-out}
+.stkcard .nm{font-size:11px;font-weight:800;line-height:1.2}
+.stkcard .x{position:absolute;top:4px;right:6px;font-size:10.5px;font-weight:900;color:var(--muted)}
+.stkcard.missing{background:none;border-style:dashed;opacity:.6}
+.stkcard.missing .stk{color:var(--dim);font-weight:900;filter:none}
+.stkcard.missing .nm{color:var(--dim)}
+.stkcard.r-l:not(.missing){background:linear-gradient(135deg,color-mix(in srgb,var(--ctp-yellow) 16%,var(--panel)),color-mix(in srgb,var(--ctp-peach) 12%,var(--panel)),color-mix(in srgb,var(--ctp-pink) 14%,var(--panel)))}
+
+/* 🙈 peeking cat */
+.peek{position:fixed;right:390px;bottom:0;z-index:44;border:0;background:none;padding:0;cursor:pointer;animation:peekup .7s cubic-bezier(.3,1.5,.5,1) both}
+.peek .cat{width:96px;height:96px;display:block;margin:0 auto -30px;animation:peeklook 3s ease-in-out .7s infinite;transform-origin:50% 100%}
+.peek .pbub{position:absolute;right:70px;bottom:62px;width:max-content;max-width:240px;padding:8px 13px;border-radius:16px;background:var(--panel);border:2px solid var(--line2);
+  box-shadow:var(--shadow);font:800 13px/1.35 var(--font);color:var(--text);text-align:left;animation:pop .4s cubic-bezier(.2,1.6,.4,1) .7s backwards}
+.peek.out{animation:peekdown .45s ease-in forwards}
+@keyframes peekup{from{translate:0 110%}}
+@keyframes peekdown{to{translate:0 110%}}
+@keyframes peeklook{0%,100%{rotate:0deg}30%{rotate:-8deg}60%{rotate:6deg}}
+
+[data-fx=retro] .stickerdrop,[data-fx=retro] .stkcard,[data-fx=retro] .peek .pbub{box-shadow:4px 4px 0 var(--line2)}
+@media (prefers-reduced-motion:reduce){
+  .stickerdrop,.stickerdrop .stk,.peek,.peek .cat,.peek .pbub,.catwrap.zoom .cat,.catwrap.boop .cat{animation:none!important}
+  .cat .look{transition:none}
+}

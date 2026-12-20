@@ -1,0 +1,25 @@
+# Optional: if you put this folder on GitHub, this builds the Windows app for you
+# (Actions tab -> "Build Windows app" -> Run workflow, then download the artifact).
+name: Build Windows app
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.15"
+      - run: pip install -r requirements.txt pyinstaller
+      - run: >
+          pyinstaller --noconfirm --windowed --name "Steam Game Picker"
+          --icon assets/icon.ico --add-data "static;static" --add-data "assets/icon.png;assets" --hidden-import pystray._win32
+          desktop.py
+      - run: Copy-Item install.ps1, uninstall.ps1 "dist/Steam Game Picker/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Steam-Game-Picker-windows
+          path: dist/Steam Game Picker

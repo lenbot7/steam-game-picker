@@ -1,1 +1,226 @@
-# steam-game-picker
+# Steam Game Picker :3
+
+A cute desktop app that picks a game for you from your Steam library: everything you own, or only
+what's installed. Filters decide which games are **in the hat**. Your votes and the vibe mixer
+decide the **odds**.
+
+## New in 5.2
+
+- **Opens maximized**, like pressing the □ button. Bringing it back from the tray keeps it the size you left it
+- **🧸 Toy box** (`Y`, or the 🧸 button, or the tray menu):
+  - 🫧 **Bubble wrap** to pop when the rerolls get too much
+  - 🔥 **Roast my library**: the cat has (gentle) notes on your backlog
+  - 🧪 **Game lab**: mashes two of your games into a made-up one, with a pitch and a review from the cat
+- **❄️ Seasonal weather** in cute and silly mode: snow in December and January, leaves in autumn,
+  petals in spring. Turn it off in Settings → Your cat
+- **〰️** Click the "Game Picker" title three times
+- 4 more trophies (61 in all)
+
+## New in 5.1
+
+- **🔔 Tray icon:** the cat lives in the Windows notification area (the ^ by the clock). Left-click
+  opens the picker. Right-click to pick a game without opening the window (it pops up a notification,
+  then *▶ Play* launches it), get 3 choices, a fortune cookie, pet the cat, turn on a daily
+  **game-night reminder**, or start the app with Windows. Closing the window keeps it in the tray
+  (switch that off in the same menu); *Quit* closes it for real. Opening the app again while it's in
+  the tray just brings the window back.
+- **🎟️ Sticker album:** 24 stickers (common, rare and legendary) drop now and then after picks,
+  caught ducks and fortune cookies. Collect them in the Stats tab
+- **👀** The cat's eyes follow your mouse
+- **🤫 Secret words:** try talking to the cat in the search box. *meow* is a good start
+- **🙈** If you got a pick and still haven't played it a few minutes later, a cat peeks in to ask
+- 6 more trophies (57 in all)
+
+## New in 5.0
+
+- **Smarter odds:** auto-tune (the cat learns how much each slider should count for you), matchup
+  ratings from This or That, showdowns and 3-choice picks, session ratings, session-length learning,
+  auto-balance so the hat never shrinks to a handful of games, and wildcards
+- **🎮 Live sessions:** it notices when a Steam game is running, logs it, times it and asks how it was
+- **New tools:** 🥊 This or That, ↩️ Go back, 🔎 smart filters, an odds simulator, and a timeline in History
+- **🐱 A cat companion** with a name, speech bubbles, naps, petting and 13 hats
+- **Silly stuff:** 🥠 fortune cookies, 🔮 ask the cat, 🐾 let the cat decide, 🔴 a button you must not
+  press, 🦆 duck parades, a secret disco and 🕹️ retro mode
+
+## Install (Windows)
+
+1. Install the latest **Python** (3.15) from https://www.python.org/downloads/. If the installer offers **"Add python.exe to PATH"**, tick it.
+   You only need it for this one-time build.
+2. Double-click **`build.bat`**.
+
+`build.bat` packages the app into `Steam Game Picker.exe` and installs it to
+`%LOCALAPPDATA%\Programs\Steam Game Picker`. It also adds **Start Menu** and **Desktop** shortcuts
+and an entry in **Settings → Apps**, so you can uninstall it like any other app.
+After that, open it from the Start Menu like any other program.
+
+Run `build.bat` again any time to update. It uninstalls the previous version first, and keeps
+your settings, votes and favorites.
+
+> The window uses Microsoft Edge WebView2, which comes with Windows 10 and 11.
+> If the window comes up blank, install the "Evergreen" runtime from Microsoft's WebView2 page.
+
+**No Python?** If you put this folder in a GitHub repo, the included workflow
+(`.github/workflows/build-windows.yml`) builds the app for you. Open **Actions → Build Windows app →
+Run workflow**, download the result, unzip it, then right-click `install.ps1` → **Run with PowerShell**.
+
+## First run
+
+- The app finds Steam, every Steam library drive, your installed games and the signed-in account
+  on its own.
+- **To see games you own but haven't installed**, open ⚙ Settings and paste a free
+  **Steam Web API key** from https://steamcommunity.com/dev/apikey. Any domain name works there,
+  e.g. `localhost`. Without a key, the app tries your public profile instead, which only works
+  if your Steam privacy setting for *Game details* is Public.
+- The first time, the app fetches tags, genres, reviews and typical playtime for each game. It
+  does this in the background, about 1–2 seconds per game, and filters fill in as it goes. It's
+  cached, so later starts are instant.
+
+## How the picking works
+
+Each game in the hat gets a weight, and the weight sets its odds:
+
+- **Votes on 7 levels.** Use the little meter on any game, or the ▲▼ next to its tags and genres.
+  The levels go *Rarely pls* (×⅛) · *Less* (×¼) · *A bit less* (×½) · *Neutral* · *A bit more* (×2) ·
+  *More pls* (×4) · *LOVE <3* (×8). Tag, genre and feature votes blend together for every game
+  that has them, so upvoting *Roguelike* lifts all your roguelikes.
+- **The vibe mixer** (*Tune odds*) has sliders for *Your votes*, *For you*, *Right now*, *Backlog*,
+  *Rediscover*, *Quality*, *Quick sessions*, *Hot streak*, *Ready to play*, *Variety* and *Chaos*.
+  Ready-made vibes include Backlog buster, Comfort picks, Hidden gems, Nostalgia trip, Quick session
+  and Pure chaos. You can save your own.
+- **🧠 For you (learned taste).** Every game you've put hours into, voted on, favorited, logged as
+  played or kept skipping adds its tags to a taste profile. Rare tags count for more than common ones.
+  Each game is compared with that profile, *with its own part left out* so it can't vote for itself.
+  The reason chip says things like "A lot like Hades · Roguelike, Pixel Graphics". The *My taste*
+  tab shows what the cat has learned.
+- **Tag momentum.** Skipping a game nudges its tags down a little, and playing one nudges them up
+  ("You've been into Deckbuilder lately"). This fades over a few weeks, so phases pass.
+- **⏰ Right now.** Once you've logged a few plays, it learns which kinds of games you play at this
+  time of day, and on weekdays versus weekends.
+- **Smarter backlog and quality.** If a game usually takes 20 h and you're past that, it's probably
+  beaten, so it drops. If you stopped at 10% months ago, it counts as *unfinished business* and goes
+  up. Review scores use a Bayesian average, so 100% from 3 reviews doesn't beat 95% from 50,000.
+- **📦 Ready to play.** Installed games get a small boost, so there's no waiting on downloads.
+- **Nothing is locked out, nothing hogs the hat.** Chaos always mixes in some pure randomness, so
+  even a game voted *Rarely pls* can still come up (use **Never suggest** if you really mean never).
+  No single game can hold more than 15% of the odds.
+- **⚖️ Auto-balance.** If votes and boosts pile up so much that the hat would feel like picking from
+  only a few games, it softens every weight just enough to keep a healthy spread. The Odds tab says
+  when it's doing this, and you can turn it off in *Tune odds*.
+- **🤖 Auto-tune.** Every time you choose between games (This or That, 3 choices, showdowns, picks you
+  actually play), it checks which sliders predicted your choice and slowly adjusts how much each one
+  counts for you, within limits. The mixer shows this as 🤖 badges. It can be paused or reset.
+- **🥊 Matchup ratings.** Each of those choices is also a matchup. Winners gain rating and losers drop,
+  bigger upsets move it more, and older results fade. A strong rating lifts a game's odds (×0.5 to ×2.5).
+- **😍 Session ratings.** When a game you launched closes, a little card asks how it was (😍 🙂 😐 😴).
+  Loved sessions lift the game and its tags; boring ones lower them a bit.
+- **⏱️ Session length.** After a few timed sessions it learns how long you usually play at this time of
+  day, and favors games that fit.
+- **🃏 Wildcards.** When a pick came mostly from chaos rather than your votes, the result says so.
+- **🌙 Tonight bar.** Say how long you've got (~30 min, a couple of hours, all evening), what mood
+  you're in (cozy, intense, story, brainy, spooky, creative, explore-y, silly) and who's playing
+  (just me, online friends, couch co-op). These are soft boosts, not filters: games that fit get
+  ×1.5–3.5, and games that don't fit can still turn up.
+- **🫧 In-the-moment mood.** Rerolls, which of 3 choices you take, and showdown duels teach a
+  short-lived "right now" mood ("Not feeling Horror right now"). It fades within a couple of hours.
+  This is separate from your long-term taste.
+- **🎯 Learns what you actually play.** For every tag it tracks how often those picks get played
+  versus rerolled, using a Bayesian rate that starts out neutral ("You usually play the Puzzle picks (68%)").
+- **🔭 Explore.** Kinds of games you're rarely shown get a bonus that shrinks the more you see them.
+  Over months, the library also rotates: games that haven't come up in 2+ months get a nudge.
+- **📚 Series order.** It spots series by name (II, 3, Zero, Remastered…). The next game in a series
+  you've started gets a boost, a sequel to a game you haven't played says "maybe play the first one first",
+  and you won't get two games from the same series back to back.
+- **🎄 Seasons.** In December, cozy and wintry games get a small boost. October is spooky season.
+- **Smart learning.** Pressing *Nah, another* makes that game (and a little, its tags) less likely
+  for a while. The effect fades over about three weeks.
+- **Variety.** Games you were just shown cool down, and so do games *similar* to them.
+  *Give me 3* and showdowns pick varied games, not three roguelikes.
+- Every pick shows its **odds** and **why**, e.g. "Never played ×4.2", "♥ Roguelike ×2.1",
+  "Shown 2 h ago ×0.3". The **Odds** tab ranks the whole hat, and **My taste** lists all your votes,
+  with suggestions based on what you play most.
+- **Start fresh:** Settings has *Clear history*, *Clear votes*, *Forget what it learned* (this includes
+  matchup ratings, session ratings and auto-tune), *Clear play log*, *Clear queue*, *Clear labels & notes*,
+  *Reset trophies & stats* and a big *Reset everything* (it keeps your account, API key, theme, visual
+  mode and your cat's name and hat). History, My taste and Play later have their own buttons too, and the Tonight bar has a *reset* link. Click twice to confirm.
+
+## Features
+
+- **Source:** All games / Installed / Not installed
+- **Filters:** search, type (games, software, tools, demos…), hours played (presets or a min/max),
+  last played, Steam tags, genres and features (co-op, controller support…). Tags, genres and
+  features can be included or excluded and matched with ANY or ALL. Also your own Steam
+  collections, typical game length, review score and count, release year, install size,
+  favorites, free-to-play only, and no-pending-update only
+- **Saved presets:** e.g. "Short co-op for Friday night"
+- **🔎 Smart filters:** In my queue, Next in a series, Unfinished, Probably finished, Started & dropped,
+  Loved, Matchup winners, Never came up, Played this week, Rated a session, Has a note. Click once to
+  only show those, twice to hide them
+- **Give me 3:** pick from a shortlist instead of a single game, or press 🐾 *Let the cat decide*
+- **🥊 This or That** (`V`): quick "which would you rather?" rounds. The fastest way to teach the cat
+- **↩️ Go back** (`B`): changed your mind after *Nah, another*? Go back, and the skip is forgotten
+- **🎮 Live sessions:** while the app is open it sees when a Steam game is running, logs it on its own,
+  shows a *Now playing* banner, records how long you played, and then asks how it was. On first start it
+  also fills the play log from Steam's "last played" dates, and later it catches playtime that grew while
+  the app was closed
+- **🎲 Odds tab:** every game's odds with its top reasons, plus *Simulate 1,000 picks* to see how often
+  each game would really come up
+- **🕰️ History tab:** a day-by-day timeline of picks and plays
+- **📌 Play-later queue** (`Q`): queued games get a ×2.5 boost, have their own tab with *Pick from my
+  queue*, and cross themselves off when you play them
+- **📜 Weekly quests:** 3 new quests every Monday ("Play a game you've never played", "Play a Puzzle
+  game", "Dust one off"…), with trophies for finishing them
+- **📅 Play calendar** with your current and best streak, in the Stats tab
+- **▶️ Pick up where you left off:** a banner for the game you played most recently, with your note on it
+- **📋 Share** a pick to your clipboard, and **Undo** after hiding a game
+- **🎁 Mystery box:** rolls a surprise theme (a tag or genre from your library), then picks a game in it
+- **⚔️ Showdown:** 8 games enter a bracket, you pick head-to-head winners, the champion gets an upvote
+- **🌞 Game of the day:** one game a day, the same all day
+- **✅ I played it!:** log what you actually played. It feeds the learning, stats and trophies
+- **🏷️ Your own labels and 📝 notes** on any game. Labels work as filters and can be voted on
+- **🔒 No take-backs:** after a pick, rerolls are locked for N minutes (there's an "I really can't" escape hatch)
+- **📊 Stats & trophies:** totals, most played, hours by genre and tag, backlog by genre, your
+  cat-sona (copy it to share), fun facts, a matchup leaderboard, and 51 trophies to unlock
+- **🐱 Your cat:** it has a name (change it in Settings), comments on picks and rerolls, naps when you're
+  away, and purrs when you click it. It has limits, though. It can wear 13 hats, unlocked by trophies,
+  the season and a few secrets. Turn off *Chatty* if you'd like it quiet
+- **🥠 Fortune cookies** (`C`), sometimes with a game from your library in them
+- **🔮 Ask the cat** (`A`): yes/no questions, and if you name a game it checks that game's real odds
+- **🔴 A button you must not press,** at the bottom of the filters. Please don't
+- **🦆 Duck parades** in silly and chaos mode. Click them to catch them
+- **🪩 A secret disco.** Old-school gamers may know the code
+- **💾 Backup:** export everything to a file in Downloads, and import it again
+- **Visual modes** (only the look, never the odds): 🌸 Cute, 🌀 Chaos (confetti, glitches, a cursor
+  trail), 🤪 Silly (googly-eyed cat, Comic Sans, a duck announcer, emoji rain), 🍵 Chill (no
+  animation at all) and 🕹️ Retro (a pixel cat, pixel fonts and shadows, CRT lines and chiptune
+  sounds). Button labels change with the mode, too
+- **Spin styles:** 🎰 reel, 🎡 wheel of fortune, or ⚡ instant. **Sound effects** are made on the fly
+  (no audio files) and change with the visual mode, with a volume slider
+- **One-click actions:** Play, Install, open in Steam, store page
+- **Favorite** or **Never suggest** a game. Hidden games can be brought back from the *Hidden* tab
+- **History** of past picks
+- **Themes:** everything uses the [Catppuccin](https://catppuccin.com) palette. The ☀️/🌙 button
+  in the top bar switches between light (Latte) and dark. In Settings you can pick the dark flavor
+  (Frappé, Macchiato or Mocha), choose any of the 14 Catppuccin accent colors, or match Windows'
+  light/dark setting automatically
+- **Keyboard:** `Space` picks, `R` rerolls, `B` goes back, `3` gives three choices, `V` This or That,
+  `M` mystery box, `S` showdown, `↑`/`↓` vote, `P` "I played it", `Q` play later, `T` Tonight bar,
+  `A` asks the cat, `C` opens a fortune cookie, `Y` opens the toy box, `F` cycles visual mode, `D` toggles dark mode,
+  `/` searches, `?` shows all shortcuts
+
+## Tray icon
+
+Right-click the cat by the clock for the menu. If you don't see it, click the **^** arrow; you can drag
+the cat out onto the taskbar to keep it visible. *Start with Windows* starts the app quietly in the tray.
+
+## Other ways to run
+
+- `run-from-source.bat` (or `python desktop.py`) runs it without building
+  (`pip install -r requirements.txt` first for the native window and tray icon)
+- `python server.py` runs it in your web browser instead; this also works on macOS and Linux
+- `--demo` uses a made-up library, to try it without Steam
+
+## Privacy
+
+Everything stays on your PC. The app only talks to Steam (your games list), the Steam store and
+SteamSpy (public game info). To notice a running game it reads Steam's own *RunningAppID* value
+on your PC; nothing is sent anywhere. Your API key and settings are kept in `%APPDATA%\SteamGamePicker`.
