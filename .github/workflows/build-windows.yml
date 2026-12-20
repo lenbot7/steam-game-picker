@@ -23,7 +23,7 @@ jobs:
           --icon assets/icon.ico --add-data "static;static" --add-data "assets/icon.png;assets" --hidden-import pystray._win32
           desktop.py
       - run: Copy-Item install.ps1, uninstall.ps1, "Install Steam Game Picker.bat" "dist/Steam Game Picker/"
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: Steam-Game-Picker-windows
           path: dist/Steam Game Picker
