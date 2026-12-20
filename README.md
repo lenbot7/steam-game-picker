@@ -61,7 +61,12 @@ your settings, votes and favorites.
 
 **No Python?** If you put this folder in a GitHub repo, the included workflow
 (`.github/workflows/build-windows.yml`) builds the app for you. Open **Actions → Build Windows app →
-Run workflow**, download the result, unzip it, then right-click `install.ps1` → **Run with PowerShell**.
+Run workflow**, download the result, unzip it, then double-click **`Install Steam Game Picker.bat`** inside
+the unzipped folder. It installs the app like `build.bat` does (Start Menu and Desktop shortcuts, an entry in
+Settings → Apps, and the previous version removed first). Just double-clicking `Steam Game Picker.exe` runs
+the app from that folder *without* installing it.
+
+> Windows may say *"Windows protected your PC"* because the app isn't signed. Click **More info → Run anyway**.
 
 ## First run
 

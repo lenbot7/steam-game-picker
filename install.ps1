@@ -1,8 +1,14 @@
 # Copies the built app to %LOCALAPPDATA%\Programs and creates shortcuts.
-param([Parameter(Mandatory = $true)][string]$Source)
+# -Source defaults to the folder this script is in (the unzipped GitHub download).
+param([string]$Source = $PSScriptRoot)
 $ErrorActionPreference = 'Stop'
 $name = 'Steam Game Picker'
 $dest = Join-Path $env:LOCALAPPDATA "Programs\$name"
+if (-not (Test-Path (Join-Path $Source "$name.exe"))) {
+    throw "Couldn't find '$name.exe' in $Source. Run this from the unzipped app folder."
+}
+$Source = (Resolve-Path $Source).Path.TrimEnd('\')
+if ($Source -ieq $dest) { Write-Host "$name is already installed here. Run this from the unzipped download instead."; exit 0 }
 
 Get-Process -Name $name -ErrorAction SilentlyContinue | Stop-Process -Force
 Start-Sleep -Milliseconds 300
