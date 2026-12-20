@@ -60,8 +60,8 @@ your settings, votes and favorites.
 > If the window comes up blank, install the "Evergreen" runtime from Microsoft's WebView2 page.
 
 **No Python?** If you put this folder in a GitHub repo, the included workflow
-(`.github/workflows/build-windows.yml`) builds the app for you. Open **Actions → Build Windows app →
-Run workflow**, download the result, unzip it, then double-click **`Install Steam Game Picker.bat`** inside
+(`.github/workflows/build-windows.yml`) builds the app for you on every push to `main`. Open
+**Actions → Build Windows app**, pick the newest run, download the result under **Artifacts**, unzip it, then double-click **`Install Steam Game Picker.bat`** inside
 the unzipped folder. It installs the app like `build.bat` does (Start Menu and Desktop shortcuts, an entry in
 Settings → Apps, and the previous version removed first). Just double-clicking `Steam Game Picker.exe` runs
 the app from that folder *without* installing it.

@@ -1,10 +1,14 @@
-# Optional: if you put this folder on GitHub, this builds the Windows app for you
-# (Actions tab -> "Build Windows app" -> Run workflow, then download the artifact).
+# Builds the Windows app on every push to main (and on v* tags, or by hand from the Actions tab).
+# Download it from the run's page under "Artifacts", unzip, then double-click "Install Steam Game Picker.bat".
 name: Build Windows app
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     tags: ["v*"]
+concurrency:            # a newer push cancels an older build that's still running
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: windows-latest
