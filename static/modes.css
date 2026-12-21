@@ -1,0 +1,328 @@
+/* =====================================================================
+   modes.css: the four new visual modes, animated backgrounds, pick
+   reveals, mode intros, cursor effects, the chaos meter and events,
+   silly extras, the spooky lantern and ghost, the retro HUD and the
+   lo-fi radio pill. Every color is Catppuccin.
+   ===================================================================== */
+
+/* ---------- the background canvas */
+#ambient{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:block}
+#ambient[hidden]{display:none}
+/* full scenes show through the panels a little */
+html.amb-full .top{background:color-mix(in srgb,var(--bg2) 58%,transparent)}
+html.amb-full aside{background:color-mix(in srgb,var(--bg2) 62%,transparent)}
+html.amb-full .stage{background:color-mix(in srgb,var(--panel) 72%,transparent);backdrop-filter:blur(14px) saturate(1.25)}
+html.amb-full .banner{backdrop-filter:blur(10px)}
+html.amb-full .card{background:color-mix(in srgb,var(--panel) 86%,transparent)}
+html.amb-full .listbar{text-shadow:0 1px 6px var(--bg)}
+
+/* ---------- settings */
+#sFx{flex-wrap:wrap;width:auto;border-radius:20px;gap:2px}
+.mddesc{margin-top:8px;font-size:12.5px;color:var(--muted);font-weight:700}
+.mddesc b{color:var(--text)}
+.mdopts{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;margin-top:6px}
+
+/* ---------- still backgrounds for the new modes (when animated backgrounds are off) */
+[data-fx=cosmic] body{background-image:radial-gradient(circle at 20% 30%,color-mix(in srgb,var(--ctp-mauve) 18%,transparent),transparent 40%),radial-gradient(circle at 80% 70%,color-mix(in srgb,var(--ctp-blue) 16%,transparent),transparent 45%)}
+[data-fx=ocean] body{background-image:linear-gradient(180deg,color-mix(in srgb,var(--ctp-sky) 20%,transparent),color-mix(in srgb,var(--ctp-blue) 16%,transparent))}
+[data-fx=spooky] body{background-image:radial-gradient(circle at 84% 18%,color-mix(in srgb,var(--ctp-yellow) 20%,transparent),transparent 18%),linear-gradient(180deg,transparent,color-mix(in srgb,var(--ctp-mauve) 14%,transparent))}
+[data-fx=synthwave] body{background-image:linear-gradient(180deg,transparent 40%,color-mix(in srgb,var(--ctp-pink) 18%,transparent) 60%,transparent 61%),repeating-linear-gradient(90deg,color-mix(in srgb,var(--ctp-pink) 10%,transparent) 0 1px,transparent 1px 60px)}
+
+/* ---------- 🌌 cosmic */
+[data-fx=cosmic] .btn.primary{background:linear-gradient(135deg,var(--ctp-mauve),var(--ctp-blue));box-shadow:0 6px 22px color-mix(in srgb,var(--ctp-mauve) 40%,transparent)}
+[data-fx=cosmic] .brand small{background:linear-gradient(90deg,var(--ctp-mauve),var(--ctp-blue),var(--ctp-sky),var(--ctp-mauve));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mdShimmer 6s linear infinite}
+@keyframes mdShimmer{to{background-position:-200% 0}}
+[data-fx=cosmic] .rbody h2{text-shadow:0 0 20px color-mix(in srgb,var(--ctp-lavender) 55%,transparent)}
+[data-fx=cosmic] .stage{border-color:color-mix(in srgb,var(--ctp-lavender) 50%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--ctp-lavender) 20%,transparent),0 10px 40px color-mix(in srgb,var(--ctp-mauve) 25%,transparent)}
+[data-fx=cosmic] .announcer{color:var(--ctp-lavender);background:color-mix(in srgb,var(--ctp-lavender) 12%,var(--panel));border:2px solid color-mix(in srgb,var(--ctp-lavender) 55%,transparent)}
+[data-fx=cosmic] .card:hover{box-shadow:0 0 0 2px color-mix(in srgb,var(--ctp-lavender) 50%,transparent),0 8px 26px color-mix(in srgb,var(--ctp-mauve) 30%,transparent)}
+[data-fx=cosmic] .brand .catwrap{animation:mdFloat 4s ease-in-out infinite}
+@keyframes mdFloat{50%{translate:0 -3px;rotate:5deg}}
+
+/* ---------- 🌊 ocean */
+[data-fx=ocean] .btn.primary{background:linear-gradient(135deg,var(--ctp-sapphire),var(--ctp-blue));box-shadow:0 6px 20px color-mix(in srgb,var(--ctp-sapphire) 40%,transparent)}
+[data-fx=ocean] .rbody h2{color:color-mix(in srgb,var(--ctp-sapphire) 40%,var(--text))}
+[data-fx=ocean] .stage{border-color:color-mix(in srgb,var(--ctp-sky) 50%,var(--line))}
+[data-fx=ocean] .announcer{color:var(--ctp-sapphire);background:color-mix(in srgb,var(--ctp-sky) 12%,var(--panel));border-color:color-mix(in srgb,var(--ctp-sky) 55%,transparent)}
+[data-fx=ocean] .card:hover{animation:mdBob 1.6s ease-in-out infinite}
+[data-fx=ocean] .brand .catwrap{animation:mdBob 2.6s ease-in-out infinite}
+@keyframes mdBob{50%{translate:0 -4px;rotate:-1deg}}
+
+/* ---------- 👻 spooky */
+[data-fx=spooky] .btn.primary{background:linear-gradient(135deg,var(--ctp-peach),var(--ctp-mauve));box-shadow:0 6px 22px color-mix(in srgb,var(--ctp-mauve) 35%,transparent)}
+[data-fx=spooky] .rbody h2{text-shadow:0 0 16px color-mix(in srgb,var(--ctp-mauve) 50%,transparent)}
+[data-fx=spooky] .brand small{animation:mdCandle 3.2s ease-in-out infinite}
+@keyframes mdCandle{0%,100%{opacity:1}30%{opacity:.72}45%{opacity:.92}70%{opacity:.8}}
+[data-fx=spooky] .announcer{color:var(--ctp-mauve);background:color-mix(in srgb,var(--ctp-mauve) 12%,var(--panel));border-color:color-mix(in srgb,var(--ctp-mauve) 55%,transparent)}
+[data-fx=spooky] .card:hover{animation:mdHaunt 1.4s ease-in-out infinite}
+@keyframes mdHaunt{50%{translate:0 -5px}}
+/* a little cobweb in the corner of the stage */
+[data-fx=spooky] .stage::after{content:"";position:absolute;top:0;right:0;width:86px;height:86px;pointer-events:none;opacity:.45;background:var(--ctp-overlay1);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 86 86' fill='none' stroke='%2311111b' stroke-width='1.3'%3E%3Cpath d='M86 0L20 66M86 0L50 86M86 0L0 40M86 0L86 86M86 0L0 0'/%3E%3Cpath d='M66 0Q70 14 86 18M46 0Q52 28 86 36M26 0Q36 44 86 56M8 4Q24 60 86 76'/%3E%3C/svg%3E") no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 86 86' fill='none' stroke='%2311111b' stroke-width='1.3'%3E%3Cpath d='M86 0L20 66M86 0L50 86M86 0L0 40M86 0L86 86M86 0L0 0'/%3E%3Cpath d='M66 0Q70 14 86 18M46 0Q52 28 86 36M26 0Q36 44 86 56M8 4Q24 60 86 76'/%3E%3C/svg%3E") no-repeat}
+
+/* ---------- 🌆 synthwave */
+[data-fx=synthwave] .btn.primary{background:linear-gradient(135deg,var(--ctp-pink),var(--ctp-mauve));box-shadow:0 0 0 2px color-mix(in srgb,var(--ctp-pink) 40%,transparent),0 0 22px color-mix(in srgb,var(--ctp-pink) 55%,transparent)}
+[data-fx=synthwave] .brand>div{font-style:italic;letter-spacing:.04em;text-shadow:0 0 12px color-mix(in srgb,var(--ctp-pink) 60%,transparent)}
+[data-fx=synthwave] .rbody h2{text-shadow:0 0 6px color-mix(in srgb,var(--ctp-pink) 70%,transparent),0 0 22px color-mix(in srgb,var(--ctp-pink) 45%,transparent)}
+[data-mode=dark][data-fx=synthwave] .rbody h2{color:var(--ctp-pink)}
+[data-fx=synthwave] .stage{border-color:color-mix(in srgb,var(--ctp-pink) 60%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--ctp-pink) 30%,transparent),0 0 34px color-mix(in srgb,var(--ctp-pink) 28%,transparent)}
+[data-fx=synthwave] .top{border-bottom:2px solid color-mix(in srgb,var(--ctp-pink) 55%,transparent);box-shadow:0 2px 18px color-mix(in srgb,var(--ctp-pink) 22%,transparent)}
+[data-fx=synthwave] .announcer{color:var(--ctp-sky);background:color-mix(in srgb,var(--ctp-sky) 10%,var(--panel));border:2px solid color-mix(in srgb,var(--ctp-sky) 60%,transparent);text-transform:uppercase;letter-spacing:.1em;font-style:italic}
+[data-fx=synthwave] .card:hover{box-shadow:0 0 0 2px var(--ctp-pink),0 0 22px color-mix(in srgb,var(--ctp-pink) 45%,transparent)}
+
+/* ---------- hats */
+.cathat[data-hat=planet]{top:-11px;font-size:17px;rotate:-14deg}
+.cathat[data-hat=shell]{left:72%;top:-5px;font-size:15px;rotate:18deg}
+.cathat[data-hat=bat]{top:-12px;font-size:16px;rotate:0deg;animation:hatsway 2s ease-in-out infinite}
+.cathat[data-hat=shades]{top:11px;font-size:17px;rotate:0deg}
+
+/* ================================================================ ✨ pick reveals */
+#result{position:relative}
+/* 🌸 gift wrap */
+.rv-gift{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.rv-gift i{position:absolute;top:0;bottom:0;width:50.5%;
+  background:linear-gradient(180deg,transparent 168px,var(--ctp-red) 0 192px,transparent 0),
+    repeating-linear-gradient(45deg,color-mix(in srgb,var(--ctp-pink) 75%,var(--panel)) 0 18px,color-mix(in srgb,var(--ctp-mauve) 45%,var(--panel)) 18px 36px);
+  animation:rvGiftL 1.2s cubic-bezier(.6,0,.3,1) forwards}
+.rv-gift .rv-gl{left:0;box-shadow:inset -12px 0 0 var(--ctp-red)}
+.rv-gift .rv-gr{right:0;box-shadow:inset 12px 0 0 var(--ctp-red);animation-name:rvGiftR}
+.rv-gift b{position:absolute;left:50%;top:180px;translate:-50% -50%;font-size:58px;line-height:1;animation:rvBow 1.2s ease forwards;filter:drop-shadow(0 4px 8px color-mix(in srgb,var(--ctp-crust) 30%,transparent))}
+@keyframes rvGiftL{0%,40%{transform:none}100%{transform:translateX(-105%) rotate(-6deg)}}
+@keyframes rvGiftR{0%,40%{transform:none}100%{transform:translateX(105%) rotate(6deg)}}
+@keyframes rvBow{0%{scale:.6}15%{scale:1.15}28%{scale:1;rotate:-10deg}38%{rotate:10deg;opacity:1}55%{scale:1.7;opacity:0}100%{opacity:0}}
+/* 🌀 glitch-in (smooth slices, no strobing) */
+.rv-glitch{animation:rvGlitch .75s ease-out both!important}
+@keyframes rvGlitch{
+  0%{clip-path:inset(0 0 100% 0);transform:translateX(-30px)}
+  15%{clip-path:inset(10% 0 60% 0);transform:translateX(24px)}
+  30%{clip-path:inset(40% 0 20% 0);transform:translateX(-16px) skewX(8deg)}
+  45%{clip-path:inset(0 0 45% 0);transform:translateX(10px)}
+  60%{clip-path:inset(30% 0 0 0);transform:translateX(-6px) skewX(-5deg)}
+  80%{clip-path:inset(0);transform:translateX(3px)}
+  100%{clip-path:inset(0);transform:none}}
+.rv-glitch .rbody h2{text-shadow:-3px 0 var(--ctp-red),3px 0 var(--ctp-blue)}
+.mdov{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.rv-edge{box-shadow:inset 0 0 0 5px var(--ctp-red),inset 0 0 70px color-mix(in srgb,var(--ctp-mauve) 55%,transparent);animation:rvEdge .85s ease-out forwards}
+@keyframes rvEdge{from{opacity:1}to{opacity:0}}
+/* 🤪 letters drop in */
+.rv-w{display:inline-block;white-space:nowrap}
+.rv-l{display:inline-block;animation:rvDrop .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i) * var(--st,40ms))}
+@keyframes rvDrop{0%{opacity:0;transform:translateY(-70px) rotate(var(--r))}60%{opacity:1}100%{opacity:1;transform:none}}
+/* 🍵 a soft blur-in */
+.rv-calm{animation:rvCalm 1.2s ease both!important}
+@keyframes rvCalm{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:none}}
+/* 🕹️ PLAYER 1 READY, then a stepped wipe */
+.rv-retro{position:absolute;inset:0;z-index:6;background:#11111b;display:grid;place-items:center;pointer-events:none;animation:rvRetro 1.4s steps(1) forwards;
+  font:700 22px/1 ui-monospace,"Cascadia Mono",Consolas,monospace;color:#a6e3a1;letter-spacing:.12em;text-shadow:0 0 10px color-mix(in srgb,#a6e3a1 55%,transparent)}
+@keyframes rvRetro{0%,62%{clip-path:inset(0)}68%{clip-path:inset(0 0 16% 0)}74%{clip-path:inset(0 0 33% 0)}80%{clip-path:inset(0 0 50% 0)}86%{clip-path:inset(0 0 66% 0)}92%{clip-path:inset(0 0 83% 0)}100%{clip-path:inset(0 0 100% 0)}}
+.rv-retro span{animation:rvBlink .5s steps(1) infinite}
+@keyframes rvBlink{50%{opacity:0}}
+/* 🌌 warp in */
+.rv-warp{animation:rvWarp .9s cubic-bezier(.2,.9,.3,1.15) both!important}
+@keyframes rvWarp{0%{opacity:0;transform:scale(.35);filter:blur(10px) brightness(1.6)}60%{opacity:1;filter:blur(0) brightness(1.1)}100%{transform:none;filter:none}}
+.rv-flare{position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-260px 0 0 -260px;z-index:5;pointer-events:none;
+  background:radial-gradient(circle,color-mix(in srgb,var(--ctp-lavender) 55%,transparent) 0,transparent 35%),
+    linear-gradient(90deg,transparent 0,color-mix(in srgb,var(--ctp-sky) 60%,transparent) 50%,transparent 100%) center/100% 3px no-repeat;
+  animation:rvFlare 1.1s ease-out forwards}
+@keyframes rvFlare{0%{opacity:0;scale:.2}25%{opacity:1}100%{opacity:0;scale:1.6}}
+/* 🌊 rise up with ripples and bubbles */
+.rv-rise{animation:rvRise 1s cubic-bezier(.2,.9,.3,1.2) both!important}
+@keyframes rvRise{0%{opacity:0;transform:translateY(60px) scale(.96)}60%{opacity:1}100%{transform:none}}
+.rv-ripple{position:absolute;left:50%;top:55%;z-index:5;pointer-events:none}
+.rv-ripple i{position:absolute;left:-30px;top:-12px;width:60px;height:24px;border:2px solid color-mix(in srgb,var(--ctp-sky) 70%,transparent);border-radius:50%;opacity:0;animation:rvRipple 1.3s ease-out forwards}
+.rv-ripple i:nth-child(2){animation-delay:.2s}
+.rv-ripple i:nth-child(3){animation-delay:.4s}
+@keyframes rvRipple{0%{opacity:.9;scale:.3}100%{opacity:0;scale:7}}
+.rv-bub{position:fixed;pointer-events:none;z-index:60;border-radius:50%;translate:-50% -50%;border:1.5px solid color-mix(in srgb,var(--ctp-sky) 80%,transparent);
+  background:radial-gradient(circle at 32% 30%,color-mix(in srgb,var(--ctp-base) 80%,transparent) 0 18%,transparent 22%);animation:rvBub 1.6s ease-out both}
+@keyframes rvBub{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+/* 👻 a slow dim, a ghost swoops past, the card fades in */
+.rv-haunt{animation:rvHaunt 1.3s ease .2s both!important}
+@keyframes rvHaunt{0%{opacity:0;filter:blur(8px);transform:translateY(8px)}60%{opacity:1;filter:blur(0)}80%{transform:translateY(-3px)}100%{opacity:1;transform:none;filter:none}}
+.rv-dim{position:absolute;inset:0;z-index:5;pointer-events:none;background:color-mix(in srgb,var(--ctp-crust) 82%,transparent);animation:rvDim 1.5s ease forwards}
+@keyframes rvDim{0%,25%{opacity:1}100%{opacity:0}}
+.rv-ghost{position:absolute;left:0;top:45%;z-index:6;font-size:58px;line-height:1;pointer-events:none;animation:rvGhost 1.5s cubic-bezier(.4,0,.3,1) forwards;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--ctp-lavender) 60%,transparent))}
+@keyframes rvGhost{0%{transform:translate(-80px,40px) rotate(-10deg);opacity:0}20%{opacity:1}50%{transform:translate(40vw,-60px) rotate(8deg) scale(1.2)}100%{transform:translate(80vw,30px) rotate(-6deg);opacity:0}}
+/* 🌆 a neon scan line draws the card */
+.rv-scan{animation:rvScan .75s linear both!important}
+@keyframes rvScan{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.rv-scan .rbody h2{animation:rvNeon 1.2s ease .45s both!important}
+@keyframes rvNeon{0%{opacity:.4}30%{opacity:1}45%{opacity:.7}100%{opacity:1;text-shadow:0 0 8px var(--ctp-pink),0 0 26px color-mix(in srgb,var(--ctp-pink) 60%,transparent)}}
+.rv-line{position:absolute;left:0;right:0;top:0;height:3px;z-index:6;pointer-events:none;background:var(--ctp-pink);box-shadow:0 0 12px var(--ctp-pink),0 0 30px var(--ctp-mauve);animation:rvLine .75s linear forwards}
+@keyframes rvLine{0%{top:0;opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
+
+/* ================================================================ 🎬 mode intros */
+.mi-crt{background:#11111b;display:grid;place-items:center;animation:miCrt 1.9s ease forwards}
+@keyframes miCrt{0%{transform:scaleY(.004) scaleX(.5);opacity:1}12%{transform:scaleY(.004) scaleX(1)}22%{transform:none}82%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+.crt-in{font:700 18px/1.8 ui-monospace,"Cascadia Mono",Consolas,monospace;color:#a6e3a1;letter-spacing:.06em;text-shadow:0 0 8px color-mix(in srgb,#a6e3a1 50%,transparent)}
+.crt-in p{margin:0;white-space:nowrap;overflow:hidden;width:0;animation:crtType .35s steps(32) var(--d) forwards}
+.crt-in .crt-go{color:#f9e2af;text-shadow:0 0 8px color-mix(in srgb,#f9e2af 50%,transparent)}
+@keyframes crtType{to{width:34ch}}
+.mi-warp{background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--ctp-lavender) 40%,transparent),transparent 40%);animation:miFade 1.3s ease-out forwards}
+.mi-warp i{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 47.5%,color-mix(in srgb,var(--ctp-text) 30%,transparent) 0 .6deg,transparent .6deg 7deg);
+  -webkit-mask:radial-gradient(circle at 50% 47.5%,transparent 6%,#11111b 30%);mask:radial-gradient(circle at 50% 47.5%,transparent 6%,#11111b 30%);animation:miWarp 1.3s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes miWarp{0%{scale:.3;opacity:0}30%{opacity:1}100%{scale:2.2;opacity:0}}
+@keyframes miFade{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+.mi-wave{overflow:visible;animation:miWave 1.4s cubic-bezier(.5,0,.5,1) forwards}
+.mi-wave svg{position:absolute;left:0;bottom:100%;width:100%;height:110px;fill:color-mix(in srgb,var(--ctp-sapphire) 85%,transparent)}
+.mi-wave div{position:absolute;inset:0;background:color-mix(in srgb,var(--ctp-sapphire) 85%,transparent)}
+@keyframes miWave{0%{transform:translateY(105%)}45%,55%{transform:translateY(0)}100%{transform:translateY(-140%)}}
+.mi-boo{display:grid;place-items:center;background:radial-gradient(circle,transparent 0,color-mix(in srgb,var(--ctp-crust) 75%,transparent) 70%);animation:miBoo 1.5s ease forwards}
+.mi-boo span{font-size:120px;line-height:1;animation:miBooG 1.5s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes miBoo{0%{opacity:0}20%,70%{opacity:1}100%{opacity:0}}
+@keyframes miBooG{0%{scale:.2;opacity:0}30%{scale:1.1;opacity:1}45%{scale:1}75%{opacity:1;translate:0 -10px}100%{opacity:0;scale:1.6;translate:0 -40px}}
+.mi-vhs{animation:miFade2 1.5s ease forwards}
+.mi-vhs .vhs-play{position:absolute;left:28px;top:84px;font:800 30px/1 ui-monospace,"Cascadia Mono",Consolas,monospace;color:var(--ctp-text);text-shadow:2px 0 var(--ctp-pink),-2px 0 var(--ctp-sky);letter-spacing:.08em}
+.mi-vhs i{position:absolute;left:0;right:0;height:12vh;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--ctp-text) 14%,transparent) 40%,color-mix(in srgb,var(--ctp-pink) 18%,transparent) 60%,transparent);animation:miTrack 1.5s linear forwards}
+@keyframes miTrack{from{top:-12vh}to{top:100vh}}
+@keyframes miFade2{0%,80%{opacity:1}100%{opacity:0}}
+
+/* ================================================================ 🖱️ cursor effects */
+.cfx{position:fixed;pointer-events:none;z-index:60;translate:-50% -50%}
+.cfx-heart{font-size:14px;font-weight:900;animation:cfxUp 1s ease-out forwards}
+@keyframes cfxUp{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:translate(var(--dx,0),-34px) scale(1.1)}}
+.cfx-dust{width:4px;height:4px;border-radius:50%;box-shadow:0 0 6px 1px color-mix(in srgb,var(--ctp-lavender) 70%,transparent);animation:cfxDust .9s ease-out forwards}
+@keyframes cfxDust{0%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
+.cfx-bub{border-radius:50%;border:1.5px solid color-mix(in srgb,var(--ctp-sky) 85%,transparent);background:radial-gradient(circle at 32% 30%,color-mix(in srgb,var(--ctp-base) 85%,transparent) 0 18%,transparent 22%);animation:cfxBub 1.4s ease-out forwards}
+@keyframes cfxBub{0%{opacity:0;transform:scale(.4)}20%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),-60px) scale(1)}}
+.cfx-neon{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c),0 0 18px var(--c);animation:cfxNeon .6s ease-out forwards}
+@keyframes cfxNeon{to{opacity:0;transform:scale(.2)}}
+.cfx-px{width:6px;height:6px;translate:0 0;animation:cfxPx .6s steps(3) forwards}
+@keyframes cfxPx{to{opacity:0}}
+.cfx-paw{font-size:13px;animation:cfxPaw 1.6s ease forwards}
+@keyframes cfxPaw{0%{opacity:.6}100%{opacity:0}}
+.cfx-honk{font:900 20px/1 var(--font);color:var(--ctp-peach);-webkit-text-stroke:1px var(--ctp-crust);white-space:nowrap;rotate:var(--rot);animation:cfxHonk .9s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes cfxHonk{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:translate(var(--dx),-50px) scale(1)}}
+.cfx-boo{font-weight:900;font-size:14px;color:var(--ctp-mauve);background:var(--panel);border:2px solid var(--line2);padding:3px 10px;border-radius:999px;translate:0 0;white-space:nowrap;animation:cfxUp 2.3s ease-out forwards}
+
+/* ================================================================ 🌀 chaos meter + events */
+.cxm{display:flex;align-items:center;gap:7px;padding:5px 10px 5px 8px;border-radius:999px;background:var(--panel);border:2px solid var(--line);font-weight:900;font-size:10.5px;letter-spacing:.1em;color:var(--muted);cursor:pointer;flex:none}
+.cxm[hidden]{display:none}
+.cxm-ic{font-size:15px;display:inline-block;animation:cxmSpin 3s linear infinite}
+.cxm-bar{width:110px;height:10px;border-radius:999px;background:var(--track);overflow:hidden;position:relative}
+.cxm-bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;background:linear-gradient(90deg,var(--ctp-green),var(--ctp-yellow) 45%,var(--ctp-peach) 70%,var(--ctp-red));background-size:110px 100%;transition:width .3s cubic-bezier(.3,1.5,.5,1)}
+.cxm.hot{animation:cxmHot .5s ease-in-out infinite;border-color:var(--ctp-red);color:var(--ctp-red)}
+.cxm.hot .cxm-ic{animation-duration:.6s}
+.cxm.boom{border-color:var(--ctp-red);color:var(--ctp-red)}
+.cxm.cool .cxm-bar i{background:var(--ctp-overlay0)}
+.cxm.cool .cxm-ic{animation:none;opacity:.5}
+@keyframes cxmSpin{to{rotate:360deg}}
+@keyframes cxmHot{25%{rotate:-2deg}75%{rotate:2deg}}
+.cx-banner{position:fixed;left:50%;top:92px;translate:-50% 0;z-index:85;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 28px;border-radius:14px;text-align:center;
+  background:var(--ctp-red);color:var(--ctp-crust);border:4px solid var(--ctp-yellow);box-shadow:0 0 0 4px var(--ctp-crust),0 14px 40px color-mix(in srgb,var(--ctp-red) 45%,transparent);animation:cxBan 2.3s cubic-bezier(.2,1.4,.4,1) forwards}
+.cx-banner b{font-size:30px;font-weight:900;letter-spacing:.04em;white-space:nowrap}
+.cx-banner span{font-size:13px;font-weight:800;opacity:.88}
+@keyframes cxBan{0%{opacity:0;transform:scale(2.4) rotate(-6deg)}12%{opacity:1;transform:scale(1) rotate(-2deg)}18%{transform:scale(1.06) rotate(-2deg)}24%,82%{opacity:1;transform:scale(1) rotate(-2deg)}100%{opacity:0;transform:translateY(-40px) scale(.9) rotate(-2deg)}}
+html[data-fx=chaos] .layout{transition:transform .7s cubic-bezier(.5,-.3,.3,1.3),scale .7s cubic-bezier(.5,-.3,.3,1.3),rotate .9s cubic-bezier(.5,-.3,.3,1.3)}
+.cx-fall{animation:cxFall 3.4s cubic-bezier(.45,0,.55,1) var(--cxd,0s) both!important}
+@keyframes cxFall{0%{transform:none;animation-timing-function:cubic-bezier(.5,0,1,1)}22%{transform:translateY(var(--cxy)) rotate(var(--cxr));animation-timing-function:ease-out}27%{transform:translateY(calc(var(--cxy) - 18px)) rotate(var(--cxr));animation-timing-function:ease-in}32%,68%{transform:translateY(var(--cxy)) rotate(var(--cxr))}86%{transform:translateY(-10px) rotate(0)}100%{transform:none}}
+html.cx-spin .layout{animation:cxSpin 1.8s cubic-bezier(.65,0,.35,1)}
+@keyframes cxSpin{to{rotate:360deg}}
+html.cx-rgb .layout{text-shadow:-2px 0 color-mix(in srgb,var(--ctp-red) 85%,transparent),2px 0 color-mix(in srgb,var(--ctp-blue) 85%,transparent);animation:cxRgb 1s steps(2) infinite}
+html.cx-rgb .layout img{filter:drop-shadow(-4px 0 color-mix(in srgb,var(--ctp-red) 70%,transparent)) drop-shadow(4px 0 color-mix(in srgb,var(--ctp-blue) 70%,transparent))}
+@keyframes cxRgb{50%{translate:2px -1px}}
+html.cx-quake .layout,html.cx-quake .top{animation:cxQuake .32s linear infinite}
+@keyframes cxQuake{0%,100%{translate:0}20%{translate:-5px 2px}40%{translate:4px -3px}60%{translate:-3px -2px}80%{translate:5px 3px}}
+html.cx-mirror .layout{transform:scaleX(-1)}
+html.cx-upside .layout{rotate:180deg}
+html.cx-tiny .layout{scale:.55}
+.cx-float{animation:cxFloat var(--fd,3s) ease-in-out infinite alternate!important}
+@keyframes cxFloat{from{transform:none}to{transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}}
+html.cx-bighead .rbody h2,html.cx-bighead .cn,html.cx-bighead .fhead,html.cx-bighead .brand>div{transform-origin:left center;transition:scale .4s cubic-bezier(.3,1.6,.5,1)}
+html.cx-bighead .rbody h2{scale:1.45}
+html.cx-bighead .cn{scale:1.3}
+html.cx-bighead .fhead{scale:1.35}
+html.cx-bighead .brand>div{scale:1.25}
+html.cx-bighead .brand .catwrap{scale:1.8}
+html.cx-jelly :is(.btn,.chip,.card,.icon-btn,.fhead){animation:jelly .8s ease-in-out infinite!important}
+html.cx-jelly :is(.btn,.chip,.card,.icon-btn):nth-child(2n){animation-delay:.2s!important}
+.cx-gl{animation:cxGl .5s ease-out both!important}
+@keyframes cxGl{0%{text-shadow:-3px 0 var(--ctp-red),3px 0 var(--ctp-blue);transform:translateX(-3px) skewX(-10deg)}35%{transform:translateX(3px) skewX(8deg)}70%{text-shadow:2px 0 var(--ctp-red),-2px 0 var(--ctp-blue);transform:translateX(-1px)}100%{text-shadow:none;transform:none}}
+.cxcat{position:fixed;left:0;z-index:62;pointer-events:none;animation:cxCatR 3s linear both}
+.cxcat.l{animation-name:cxCatL}
+.cxcat svg.cat{width:100%;height:100%;animation:cxCatBob .35s ease-in-out infinite alternate}
+@keyframes cxCatR{from{transform:translateX(-90px)}to{transform:translateX(calc(100vw + 90px))}}
+@keyframes cxCatL{from{transform:translateX(calc(100vw + 90px))}to{transform:translateX(-90px)}}
+@keyframes cxCatBob{from{translate:0 0;rotate:-6deg}to{translate:0 -10px;rotate:6deg}}
+
+/* ================================================================ 🤪 silly extras */
+html[data-fx=silly] .sq.sq{animation:mdSq .44s cubic-bezier(.3,1.5,.5,1)!important}
+@keyframes mdSq{0%{scale:1}25%{scale:1.16 .8}50%{scale:.9 1.12}75%{scale:1.05 .96}100%{scale:1}}
+.has-ggly{position:relative;overflow:visible!important}
+.ggly{position:absolute;top:-12px;right:12px;display:flex;align-items:flex-start;gap:1px;pointer-events:none;z-index:2}
+.ggly i{position:relative;display:block;width:15px;height:15px;border-radius:50%;background:#eff1f5;border:1.5px solid #11111b}
+.ggly i+i{width:13px;height:13px;margin-top:2px}
+.ggly i::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#11111b;transform:translate(var(--gx,0),var(--gy,0));transition:transform .25s cubic-bezier(.3,2.2,.5,1)}
+.catad{position:fixed;left:18px;bottom:18px;z-index:48;width:300px;display:flex;flex-direction:column;gap:8px;padding:8px 12px 12px;background:var(--panel);border:2px solid var(--line2);border-radius:16px;
+  box-shadow:var(--shadow),0 0 0 4px color-mix(in srgb,var(--ctp-yellow) 35%,transparent);animation:adIn .5s cubic-bezier(.3,1.6,.5,1)}
+.catad.out{animation:adOut .4s ease forwards}
+.catad-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10.5px;font-weight:900;letter-spacing:.06em;color:var(--dim)}
+.catad.flip .catad-x{order:-1}
+.catad-x{border:0;background:var(--panel2);color:var(--muted);width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:900;display:grid;place-items:center;flex:none;padding:0}
+.catad-x:hover{background:var(--ctp-red);color:var(--on-acc)}
+.catad-body{display:flex;gap:10px;align-items:flex-start}
+.catad-ic{font-size:34px;line-height:1;animation:wobble 1.4s ease-in-out infinite}
+.catad-body b{display:block;font-size:15px}
+.catad-body p{margin:2px 0 0;font-size:12.5px;color:var(--muted);font-weight:600}
+.catad-go{align-self:flex-start}
+@keyframes adIn{from{opacity:0;transform:translateY(30px) scale(.8)}}
+@keyframes adOut{to{opacity:0;transform:translateY(30px) scale(.8)}}
+
+/* ================================================================ 👻 spooky extras */
+#lantern{position:fixed;inset:0;pointer-events:none;z-index:44;background:radial-gradient(circle 560px at var(--lx,50%) var(--ly,50%),transparent 0,transparent 30%,color-mix(in srgb,var(--ctp-crust) 24%,transparent) 100%)}
+[data-mode=light] #lantern{background:radial-gradient(circle 560px at var(--lx,50%) var(--ly,50%),transparent 0,transparent 30%,color-mix(in srgb,var(--ctp-mauve) 10%,transparent) 100%)}
+#lantern[hidden]{display:none}
+.ghostpeek{position:fixed;z-index:48;border:0;background:none;padding:0;font-size:46px;line-height:1;cursor:pointer;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--ctp-lavender) 60%,transparent));
+  animation:ghostIn .9s cubic-bezier(.3,1.4,.5,1) both,ghostWig 1.8s ease-in-out .9s infinite}
+.ghostpeek.l{left:-14px;--gx:-70px;rotate:20deg}
+.ghostpeek.r{right:-14px;--gx:70px;rotate:-20deg}
+.ghostpeek:hover{scale:1.12}
+.ghostpeek.out{animation:ghostOut .6s ease forwards}
+.ghostpeek.found{animation:ghostFound .6s ease forwards}
+@keyframes ghostIn{from{transform:translateX(var(--gx))}}
+@keyframes ghostWig{50%{translate:0 -6px}}
+@keyframes ghostOut{to{transform:translateX(var(--gx));opacity:0}}
+@keyframes ghostFound{50%{scale:1.4}100%{scale:.2;opacity:0;translate:0 -40px}}
+
+/* ================================================================ 🕹️ retro HUD */
+.rhud{display:flex;align-items:baseline;gap:6px;flex:none;padding:6px 10px;border:2px solid var(--line2);background:var(--panel);box-shadow:3px 3px 0 var(--line2);
+  font:700 12px/1 ui-monospace,"Cascadia Mono",Consolas,monospace;letter-spacing:.06em}
+.rhud[hidden]{display:none}
+.rhud span{color:var(--ctp-red)}
+.rhud b{color:var(--text);min-width:6ch}
+.rhud .rh-cr{color:var(--muted);margin-left:6px;animation:blink 1.2s steps(1) infinite}
+
+/* ================================================================ 🎧 lo-fi radio pill */
+.lofipill{position:fixed;left:18px;bottom:18px;z-index:43;display:flex;align-items:center;gap:9px;max-width:300px;padding:7px 8px 7px 14px;border-radius:999px;
+  border:2px solid var(--line2);background:var(--panel);color:var(--text);font-weight:800;font-size:12.5px;box-shadow:var(--shadow)}
+.lofipill[hidden]{display:none}
+.lofipill:hover{border-color:var(--pink)}
+.lp-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp-b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),var(--lav));color:var(--on-acc);font-size:11px}
+.lp-eq{display:flex;align-items:flex-end;gap:2px;height:14px}
+.lp-eq i{width:3px;height:4px;border-radius:2px;background:var(--ctp-green)}
+.lofipill.on .lp-eq i{animation:lpEq 1.1s ease-in-out infinite alternate}
+.lofipill.on .lp-eq i:nth-child(2){animation-delay:-.4s;animation-duration:.9s}
+.lofipill.on .lp-eq i:nth-child(3){animation-delay:-.7s;animation-duration:1.3s}
+.lofipill.on .lp-eq i:nth-child(4){animation-delay:-.2s;animation-duration:1s}
+@keyframes lpEq{from{height:3px}to{height:14px}}
+
+/* ---------- narrow windows: keep the header tidy */
+@media (max-width:1240px){.rhud .rh-cr,.cxm-lbl{display:none}}
+@media (max-width:1180px){
+  .top{position:relative}
+  .cxm{position:absolute;left:0;right:0;bottom:-2px;height:5px;padding:0;border:0;border-radius:0;background:none;gap:0;z-index:2}
+  .cxm-ic,.cxm-lbl{display:none}
+  .cxm-bar{width:100%;height:5px;border-radius:0;background:color-mix(in srgb,var(--track) 60%,transparent)}
+  .cxm-bar i{background-size:100vw 100%;border-radius:0}
+  .cxm.hot{animation:none}
+  .rhud{display:none!important}
+}
+
+/* ---------- reduced motion: no moving extras */
+@media (prefers-reduced-motion: reduce){
+  .cfx,.rv-bub,.mdov,.cxcat,.cx-banner,.rv-gift,.rv-retro,.rv-flare,.rv-ripple,.rv-dim,.rv-ghost,.rv-line{display:none!important}
+  .ghostpeek,.catad,.catad-ic,.lofipill .lp-eq i,.cxm,.cxm-ic,.cathat[data-hat=bat],.rhud .rh-cr,
+  [data-fx=cosmic] .brand small,[data-fx=spooky] .brand small,[data-fx] .brand .catwrap,[data-fx=ocean] .card:hover,[data-fx=spooky] .card:hover{animation:none!important}
+}

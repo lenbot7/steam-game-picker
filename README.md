@@ -4,6 +4,57 @@ A cute desktop app that picks a game for you from your Steam library: everything
 what's installed. Filters decide which games are **in the hat**. Your votes and the vibe mixer
 decide the **odds**.
 
+## New in 6.1
+
+**🐈 A desk cat with a mind of its own.** Your cat now lives at the bottom of the window. It walks,
+trots, sits, loafs, curls up, grooms, stretches, naps, kneads, pounces and gets the zoomies, and it
+picks what to do from how it feels.
+
+- **Needs and moods:** food, energy, fun and love go down over time (a little even while the app is
+  closed) and go up when you feed it, play with it and pet it. Its mood shows on its face in the top bar,
+  and it blinks. Hover it once you're friends and it slow-blinks back
+- **A personality** that grows from how you treat it: playful, cuddly, sassy, lazy and curious
+- **Bond levels (10)** with perks: gifts (a game from your library it thinks you'd like), sitting on
+  your picks, tricks, running over to say hi, making biscuits, following your mouse, napping on your picks
+- **Toys and care:** a laser pointer (`L`), a ball of yarn to bat around, a food bowl (refills every
+  3 hours) and a brush. You can pick the cat up and throw it. It lands on its feet
+- **Tricks:** sit, come, nap, stretch and zoomies, then spin, high five, roll over, dance, jump and play dead
+- **💬 Talk to it** (`K`, or right-click the cat): ask for a pick ("something cozy", "games like X"),
+  how long you've played something, your most played, your backlog, what it thinks your taste is, a dice
+  roll, a coin flip, a joke or a fortune, or tell it to do a trick. You can rename it there too
+- **🐱 A cat tab** with its portrait, bond, needs, personality, perks, memories and a **diary** it writes
+  every day
+- It dresses up for each visual mode (a bow, a space helmet, a snorkel, shades, headphones, a witch hat,
+  googly eyes), greets you by time of day, notices your streaks and celebrates its gotcha day
+- Turn it off in Settings → Your cat → *Desk cat*
+
+**🎨 Four new visual modes, and the old five got a lot fancier.** Still looks only, never the odds.
+
+- **🌌 Cosmic:** nebulas, twinkling and shooting stars, a ringed planet, and a warp-speed pick reveal
+- **🌊 Ocean:** light rays, fish, swaying seaweed, bubbles everywhere, and picks that rise from the deep
+- **👻 Spooky:** a moonlit hill with cute ghosts, bats, fog and fireflies, a lantern that follows your
+  mouse, and a shy ghost that peeks in now and then (click it!)
+- **🌆 Synthwave:** a striped neon sunset over an endless grid, and a VHS-style scan-line reveal
+- Every mode has an **animated background**, its own **pick reveal** (a gift that unwraps, a glitch-in,
+  letters that drop in, a soft blur, *PLAYER 1 READY*…), an **intro** when you switch to it, its own
+  **cursor effect**, sounds, button labels, announcer lines and cat lines
+- **🌀 Chaos meter:** in chaos mode a meter in the top bar fills as you click, pick and reroll. When it's
+  full, one of 14 **chaos events** hits: gravity failure, spin cycle, RGB split, cat invasion,
+  earthquake, mirror world, zero gravity, giant titles, color storm, confetti cannon, upside down,
+  shuffle, tiny mode and jelly mode
+- **🤪 Silly:** squishy buttons, surprise honks, googly eyes on the big buttons and (very real) cat ads
+- **🍵 Chill:** soft rain, and a **lo-fi radio** made live in the app: jazzy chords, a lazy beat,
+  vinyl crackle and rain (no audio files)
+- **🕹️ Retro:** a pixel starfield, a high-score HUD and a CRT boot-up
+- Settings → Fun stuff has switches for the animated backgrounds, cursor effects, reveals and intros,
+  chaos events, and the lo-fi radio. With Windows' *animation effects* turned off, the moving extras
+  stay off and the backgrounds hold still
+- 6 new hats and 24 new trophies (108 in all)
+
+**Resets cover all of it.** *Reset trophies & stats* also clears your cat's bond, needs, personality
+and diary, and the new mode counters. *Reset everything* clears it too and still keeps your API key,
+your cat's name and hat, and your settings.
+
 ## New in 6.0
 
 **A smarter cat** (the odds):
@@ -238,8 +289,8 @@ Each game in the hat gets a weight, and the weight sets its odds:
 - **📊 Stats & trophies:** totals, most played, hours by genre and tag, backlog by genre, your
   cat-sona (copy it to share), fun facts, a matchup leaderboard, your year in paws, and 84 trophies to unlock
 - **🐱 Your cat:** it has a name (change it in Settings), comments on picks and rerolls, naps when you're
-  away, and purrs when you click it. It has limits, though. It can wear 18 hats, unlocked by trophies,
-  the season and a few secrets. Turn off *Chatty* if you'd like it quiet
+  away, and purrs when you click it. It has limits, though. It can wear 24 hats, unlocked by trophies,
+  the season, visual modes, your bond and a few secrets. Turn off *Chatty* if you'd like it quiet
 - **🥠 Fortune cookies** (`C`), sometimes with a game from your library in them
 - **🔮 Ask the cat** (`A`): yes/no questions, and if you name a game it checks that game's real odds
 - **🔴 A button you must not press,** at the bottom of the filters. Please don't
@@ -247,9 +298,10 @@ Each game in the hat gets a weight, and the weight sets its odds:
 - **🪩 A secret disco.** Old-school gamers may know the code
 - **💾 Backup:** export everything to a file in Downloads, and import it again
 - **Visual modes** (only the look, never the odds): 🌸 Cute, 🌀 Chaos (confetti, glitches, a cursor
-  trail), 🤪 Silly (googly-eyed cat, Comic Sans, a duck announcer, emoji rain), 🍵 Chill (no
-  animation at all) and 🕹️ Retro (a pixel cat, pixel fonts and shadows, CRT lines and chiptune
-  sounds). Button labels change with the mode, too
+  trail, the chaos meter and its events), 🤪 Silly (googly-eyed cat, Comic Sans, a duck announcer, emoji
+  rain), 🍵 Chill (nothing bouncy, soft rain, lo-fi radio), 🕹️ Retro (a pixel cat, pixel fonts and
+  shadows, CRT lines and chiptune sounds), 🌌 Cosmic, 🌊 Ocean, 👻 Spooky and 🌆 Synthwave. Each has an
+  animated background, a pick reveal and its own button labels
 - **Spin styles:** 🎰 reel, 🎡 wheel of fortune, 🐾 swat, or ⚡ instant. **Sound effects** are made on the fly
   (no audio files) and change with the visual mode, with a volume slider
 - **One-click actions:** Play, Install, open in Steam, store page
@@ -261,7 +313,7 @@ Each game in the hat gets a weight, and the weight sets its odds:
   light/dark setting automatically
 - **Keyboard:** `Space` picks, `R` rerolls, `B` goes back, `3` gives three choices, `V` This or That,
   `M` mystery box, `S` showdown, `↑`/`↓` vote, `P` "I played it", `Q` play later, `T` Tonight bar,
-  `A` asks the cat, `C` opens a fortune cookie, `Y` opens the toy box, `F` cycles visual mode, `D` toggles dark mode,
+  `A` asks the cat, `K` talks to the cat, `L` laser pointer, `C` opens a fortune cookie, `Y` opens the toy box, `F` cycles visual mode, `D` toggles dark mode,
   `/` searches, `?` shows all shortcuts
 
 ## Tray icon

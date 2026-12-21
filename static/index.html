@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="/static/sillier.css">
 <link rel="stylesheet" href="/static/toybox.css">
 <link rel="stylesheet" href="/static/silliest.css">
+<link rel="stylesheet" href="/static/catbrain.css">
+<link rel="stylesheet" href="/static/modes.css">
 <script>
 /* Catppuccin palettes — https://catppuccin.com/palette */
 const CTP = {
@@ -245,11 +247,11 @@ try { applyTheme(JSON.parse(localStorage.getItem("theme") || "null")); } catch {
         <button class="btn small danger" data-clear-what="played">🧹 Clear play log</button>
         <button class="btn small danger" data-clear-what="queue">🧹 Clear queue</button>
         <button class="btn small danger" data-clear-what="labels">🧹 Clear labels &amp; notes</button>
-        <button class="btn small danger" data-clear-what="trophies" title="Trophies, stats, stickers, treats, eggs, critters and mini-game high scores">🧹 Reset trophies &amp; stats</button>
+        <button class="btn small danger" data-clear-what="trophies" title="Trophies, stats, stickers, treats, eggs, critters, mini-game high scores, and your cat&#39;s bond, needs, personality and diary">🧹 Reset trophies &amp; stats</button>
       </div>
       <div class="hint">Click twice to confirm. Each one only clears its own thing; favorites and hidden games are kept.</div>
       <div class="row" style="margin-top:8px"><button class="btn small danger" data-clear-what="everything">💥 Reset everything</button></div>
-      <div class="hint">Wipes votes, history, learning (matchups, ratings, auto-tune, calibration, session habits and reroll reasons too), play log, queue, labels, notes, favorites, hidden games, saved vibes, trophies and stats (stickers, treats, critters and mini-game scores too). Keeps your Steam account, API key, theme, visual mode and your cat’s name, hat and settings. Tip: <b>Export backup</b> first!</div>
+      <div class="hint">Wipes votes, history, learning (matchups, ratings, auto-tune, calibration, session habits and reroll reasons too), play log, queue, labels, notes, favorites, hidden games, saved vibes, trophies and stats (stickers, treats, critters, mini-game scores, and your cat’s bond, personality and diary too). Keeps your Steam account, API key, theme, visual mode and your cat’s name, hat and settings. Tip: <b>Export backup</b> first!</div>
     </div>
     <div class="field">
       <label>Fun stuff</label>
@@ -314,6 +316,8 @@ try { applyTheme(JSON.parse(localStorage.getItem("theme") || "null")); } catch {
 <script src="/static/sillier.js"></script>
 <script src="/static/toybox.js"></script>
 <script src="/static/silliest.js"></script>
+<script src="/static/catbrain.js"></script>
+<script src="/static/modes.js"></script>
 <script>init().catch(e => { document.body.innerHTML = `<div style="padding:40px;font-weight:800">Couldn't start :( ${esc(e.message)}</div>`; });</script>
 </body>
 </html>

@@ -29,7 +29,7 @@ const TROPHIES = [
   {id: "curious",    ic: "🎁", name: "Curious cat",           desc: "Open 5 mystery boxes",                     test: c => c.mystery >= 5},
   {id: "longshot",   ic: "🍀", name: "Against all odds",      desc: "Get a game with under ¼ of the average odds", test: c => c.longshots >= 1},
   {id: "owl",        ic: "🦉", name: "Night owl",             desc: "Pick a game between midnight and 4 am",    test: c => c.owl >= 1},
-  {id: "chaos",      ic: "🌪️", name: "Agent of chaos",        desc: "Try chaos mode",                           test: c => c.modes.chaos},
+  {id: "chaos",      ic: "🌪️", name: "Chaos curious",         desc: "Try chaos mode",                           test: c => c.modes.chaos},
   {id: "goof",       ic: "🤡", name: "Certified goofball",    desc: "Try silly mode",                           test: c => c.modes.silly},
   {id: "zen",        ic: "🍵", name: "Inner peace",           desc: "Try chill mode",                           test: c => c.modes.chill},
   {id: "fashion",    ic: "💅", name: "Fashionista",           desc: "Try all 4 Catppuccin flavors",             test: c => Object.keys(c.flavors).length >= 4},

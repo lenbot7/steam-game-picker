@@ -49,7 +49,7 @@ body.shake .layout{animation:shake .5s cubic-bezier(.36,.07,.19,.97)}
 
 /* ---------------------------------------------------------- CHILL 🍵 */
 [data-fx=chill] body{background-image:none}
-[data-fx=chill] *,[data-fx=chill] *::before,[data-fx=chill] *::after{animation:none!important;transition-duration:.01s!important}
+[data-fx=chill] *:not(.dc,.dc *,.calm-ok,.calm-ok *),[data-fx=chill] *::before,[data-fx=chill] *::after{animation:none!important;transition-duration:.01s!important}
 [data-fx=chill] .btn:hover,[data-fx=chill] .card:hover,[data-fx=chill] .chip:hover,[data-fx=chill] .icon-btn:hover{transform:none}
 [data-fx=chill] .btn.primary,[data-fx=chill] .stage{box-shadow:none}
 

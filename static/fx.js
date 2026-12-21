@@ -237,7 +237,7 @@ function applySpin() { SPINNER = SPINNERS[fxPrefs().spin] || reelSpin; }
 /* ---------------------------------------------------------- chaos cursor trail */
 let trailT = 0;
 document.addEventListener("mousemove", e => {
-  if (fxMode() !== "chaos" || reducedMotion()) return;
+  if (fxMode() !== "chaos" || reducedMotion() || fxPrefs().cursorfx === false) return;
   const now = performance.now(); if (now - trailT < 35) return; trailT = now;
   const s = particle("", e.clientX, e.clientY, "trail", {});
   s.style.background = `var(--ctp-${ACCENTS[Math.floor(Math.random() * ACCENTS.length)]})`;

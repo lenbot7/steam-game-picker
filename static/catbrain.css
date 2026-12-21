@@ -1,0 +1,201 @@
+/* =====================================================================
+   catbrain.css: the desk cat, its faces and moods, the laser, the yarn,
+   gifts, the cat's page and the chat
+   ===================================================================== */
+
+/* ---------- 🐈 desk cat */
+#deskcat{position:fixed;left:0;top:0;width:84px;height:56px;z-index:45;cursor:grab;touch-action:none;will-change:transform;user-select:none;-webkit-user-select:none}
+#deskcat:active{cursor:grabbing}
+.dc-body{width:100%;height:100%}
+.dcsvg{width:100%;height:100%;overflow:visible;display:block;transform-origin:50% 95%}
+#deskcat .dcsvg{filter:drop-shadow(0 3px 2px color-mix(in srgb,var(--ctp-crust) 22%,transparent))}
+.dcsvg .pose{display:none;transform-box:fill-box;transform-origin:50% 100%;transition:transform .25s}
+.dc.stand .p-stand,.dc.sit .p-sit,.dc.loaf .p-loaf,.dc.curl .p-curl{display:inline}
+.dcsvg .lo{fill:none;stroke:var(--cat-line);stroke-width:7.4;stroke-linecap:round;stroke-linejoin:round}
+.dcsvg .lf{fill:none;stroke:var(--cat-face);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.dcsvg .lf.far{stroke:color-mix(in srgb,var(--cat-face) 82%,var(--cat-line))}
+.dcsvg .body{fill:var(--cat-face);stroke:var(--cat-line);stroke-width:2.2}
+.dcsvg .leg,.dcsvg .tail,.dcsvg .headg,.dcsvg .eye,.dcsvg .torso,.dcsvg .dpaw{transform-box:fill-box}
+.dcsvg .leg{transform-origin:50% 0;transition:transform .2s}
+.dcsvg .tail{transform-origin:100% 100%}
+.dcsvg .p-sit .tail{transform-origin:100% 85%}
+.dcsvg .headg{transform-origin:50% 85%;transition:transform .35s}
+.dcsvg .eye{transform-origin:50% 50%;transition:transform .12s}
+
+/* faces */
+.dcsvg .eye-h,.dcsvg .eye-c,.dcsvg .eye-l,.dcsvg .acc{display:none}
+.dc[data-face=happy] .eye,.dc[data-face=love] .eye,.dc[data-face=blink] .eye,.dc[data-face=sleepy] .eye,.dcsvg .sleeping .eye,.dc.groom .eye,.dc.knead .eye{display:none}
+.dc[data-face=happy] .eye-h{display:inline}
+.dc[data-face=love] .eye-l{display:inline}
+.dc[data-face=blink] .eye-c,.dc[data-face=sleepy] .eye-c,.dcsvg .sleeping .eye-c,.dc.groom .eye-c,.dc.knead .eye-c{display:inline}
+.dcsvg .sleeping .eye-h,.dcsvg .sleeping .eye-l,.dc.groom .eye-h,.dc.groom .eye-l{display:none!important}
+.dc[data-face=wow] .eye{transform:scale(1.4)}
+.dc[data-face=grump] .eye,.dc[data-face=sad] .eye,.dc[data-face=meh] .eye{transform:scaleY(.5)}
+
+/* outfits per visual mode */
+[data-fx=cute] .dcsvg .acc-cute,[data-fx=cosmic] .dcsvg .acc-cosmic,[data-fx=ocean] .dcsvg .acc-ocean,
+[data-fx=synthwave] .dcsvg .acc-synthwave,[data-fx=chill] .dcsvg .acc-chill,[data-fx=spooky] .dcsvg .acc-spooky{display:inline}
+[data-fx=silly] .dc[data-face=n] .headg:not(.sleeping) .acc-silly{display:inline}
+[data-fx=silly] .dc[data-face=n] .headg:not(.sleeping) .eye{display:none}
+[data-fx=silly] .dcsvg .gp{animation:dcgoog 1.3s ease-in-out infinite alternate}
+@keyframes dcgoog{0%{transform:translate(0,0)}50%{transform:translate(1px,-1px)}100%{transform:translate(-.8px,.9px)}}
+[data-fx=spooky] .dcsvg .eye{fill:var(--ctp-yellow)!important;filter:drop-shadow(0 0 1.6px var(--ctp-yellow))}
+[data-fx=chaos] #deskcat .dcsvg{filter:drop-shadow(2px 0 color-mix(in srgb,var(--ctp-red) 70%,transparent)) drop-shadow(-2px 0 color-mix(in srgb,var(--ctp-blue) 70%,transparent))}
+[data-fx=synthwave] #deskcat .dcsvg{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--ctp-pink) 65%,transparent))}
+[data-fx=cosmic] #deskcat .dcsvg{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--ctp-lavender) 55%,transparent))}
+[data-fx=retro] .dcsvg{shape-rendering:crispEdges}
+[data-fx=retro] .dc .leg,[data-fx=retro] .dc .pose,[data-fx=retro] .dc .tail{animation-timing-function:steps(2)!important}
+
+/* walking, running, breathing, tail */
+.dc.walk .p-stand .leg.fr1,.dc.walk .p-stand .leg.bk2{animation:dcstep var(--stp,.42s) ease-in-out infinite alternate}
+.dc.walk .p-stand .leg.fr2,.dc.walk .p-stand .leg.bk1{animation:dcstep var(--stp,.42s) ease-in-out infinite alternate-reverse}
+.dc.run{--stp:.15s}
+@keyframes dcstep{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.dc.walk .p-stand{animation:dcbob var(--stp,.42s) ease-in-out infinite alternate}
+@keyframes dcbob{to{transform:translateY(-1.4px)}}
+.dc .p-stand .tail,.dc .p-sit .tail{animation:dctail 2.8s ease-in-out infinite alternate}
+.dc.run .p-stand .tail,.dc.held .p-stand .tail{animation-duration:.45s}
+@keyframes dctail{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+.dc.sit .p-sit,.dc.loaf .p-loaf{animation:dcbreathe 3.2s ease-in-out infinite}
+.dc.curl .p-curl{animation:dcbreathe 4.4s ease-in-out infinite}
+@keyframes dcbreathe{50%{transform:scaleY(1.03)}}
+.dc.zoom .p-stand{animation:none;transform:rotate(-3deg) scaleX(1.05)}
+.dc.swim .p-stand{animation:dcswim 1.3s ease-in-out infinite alternate}
+@keyframes dcswim{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-3px) rotate(2deg)}}
+
+/* hunting */
+.dc.crouch .p-stand{transform:translateY(2.5px) scaleY(.86)}
+.dc.crouch .p-stand .tail{animation:dctwitch .22s ease-in-out infinite alternate}
+@keyframes dctwitch{from{transform:rotate(-14deg)}to{transform:rotate(6deg)}}
+.dc.wiggle .p-stand{animation:dcwig .15s ease-in-out infinite alternate;transform-origin:85% 100%}
+@keyframes dcwig{from{transform:translateY(2.5px) scaleY(.86) rotate(-2.5deg)}to{transform:translateY(2.5px) scaleY(.86) rotate(2.5deg)}}
+.dc.air .leg.fr1,.dc.air .leg.fr2{transform:rotate(-55deg)}
+.dc.air .leg.bk1,.dc.air .leg.bk2{transform:rotate(50deg)}
+.dc.air .p-stand .tail{animation:none;transform:rotate(-30deg)}
+.dc.flail .leg{animation:dcstep .09s linear infinite alternate!important}
+.dcsvg.land{animation:dcland .26s ease-out}
+@keyframes dcland{0%{transform:scale(1.1,.8)}60%{transform:scale(.96,1.05)}100%{transform:none}}
+
+/* everyday cat things */
+.dc.stretch .p-stand{transform:rotate(8deg);transform-origin:88% 100%}
+.dc.stretch .leg.fr1,.dc.stretch .leg.fr2{transform:rotate(-58deg)}
+.dc.stretch .p-stand .headg{transform:translate(1px,7px) rotate(10deg)}
+.dc.groom .p-sit .leg.fr1{animation:dclick .45s ease-in-out infinite alternate}
+@keyframes dclick{from{transform:rotate(-148deg)}to{transform:rotate(-168deg)}}
+.dc.groom .p-sit .headg{transform:rotate(14deg)}
+.dc.hi5 .p-sit .leg.fr1{transform:rotate(-150deg)}
+.dc.look .headg{transform:rotate(-10deg)}
+.dc.held .p-stand{transform:rotate(-6deg)}
+.dc.held .leg{transform:rotate(10deg)}
+.dc.knead .p-loaf .p1{animation:dcknead .4s ease-in-out infinite alternate}
+.dc.knead .p-loaf .p2{animation:dcknead .4s ease-in-out infinite alternate-reverse}
+@keyframes dcknead{to{transform:translateY(-2.4px)}}
+.dc.spin .dcsvg,.dc.roll .dcsvg{transform-origin:50% 60%}
+.dc.spin .dcsvg{animation:dcspin .9s ease-in-out}
+@keyframes dcspin{to{transform:rotate(360deg)}}
+.dc.roll .dcsvg{animation:dcroll 1.1s ease-in-out}
+@keyframes dcroll{50%{transform:translateY(-6px) rotate(-180deg)}100%{transform:rotate(-360deg)}}
+.dc.dead .dcsvg{transform:rotate(180deg) translateY(6px);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.dc.dance .p-stand{animation:dcdance .46s ease-in-out infinite alternate}
+.dc.dance .leg.fr1,.dc.dance .leg.bk2{animation:dcstep .46s ease-in-out infinite alternate}
+@keyframes dcdance{from{transform:rotate(-5deg)}to{transform:rotate(5deg) translateY(-3px)}}
+.dc.spook .p-stand .torso{transform:translateY(-3px) scaleY(1.28);transform-origin:50% 100%}
+.dc.spook .p-stand .lo.tail{stroke-width:12}
+.dc.spook .p-stand .lf.tail{stroke-width:7.6}
+.dc.spook .p-stand .tail{animation:none;transform:rotate(18deg)}
+.dc.spook .leg{transform:scaleY(1.06)}
+.dc.glitch .dcsvg{animation:dcglitch .35s steps(2) 3}
+@keyframes dcglitch{0%{transform:translate(3px,0) skewX(8deg);opacity:.55}50%{transform:translate(-3px,1px) skewX(-8deg);opacity:1}100%{transform:none}}
+
+/* emotes, things it carries, puffs */
+.dc-emo{position:absolute;top:-24px;left:64px;transform:translateX(-50%) scale(.4);opacity:0;font-size:18px;line-height:1;pointer-events:none;white-space:nowrap;
+  transition:opacity .25s,transform .3s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 2px 2px color-mix(in srgb,var(--ctp-crust) 25%,transparent))}
+.dc-emo.show{opacity:1;transform:translateX(-50%) scale(1)}
+.dc-carry{position:absolute;top:22px;left:74px;font-size:15px;line-height:1;opacity:0;pointer-events:none;transform:translateX(-50%)}
+.dc-carry.on{opacity:1}
+.dcz{position:fixed;z-index:46;pointer-events:none;font-weight:900;font-size:13px;color:var(--ctp-lavender);animation:dczup 1.8s ease-out forwards}
+.dcz.dcbub{font-size:11px}
+.dcz.dcstar{color:var(--ctp-yellow);font-size:12px;animation-duration:1s}
+@keyframes dczup{from{opacity:0;transform:scale(.6)}20%{opacity:1}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2)}}
+.dcdust{position:fixed;z-index:44;pointer-events:none;font-size:13px;opacity:.7;animation:dcdust .5s ease-out forwards}
+@keyframes dcdust{to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.4)}}
+
+/* ---------- 🔴 laser, 🧶 yarn, 🎁 gifts */
+.laserdot{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;z-index:47;pointer-events:none;
+  background:radial-gradient(circle,color-mix(in srgb,var(--ctp-red) 35%,var(--ctp-rosewater)) 0 22%,var(--ctp-red) 45%,transparent 72%);
+  box-shadow:0 0 12px 4px color-mix(in srgb,var(--ctp-red) 55%,transparent)}
+body.laser-on{cursor:crosshair}
+.yarn{position:fixed;left:0;top:0;width:26px;height:26px;z-index:46;cursor:grab;touch-action:none;filter:drop-shadow(0 2px 2px color-mix(in srgb,var(--ctp-crust) 30%,transparent))}
+.yarn:active{cursor:grabbing}
+.yarn svg{width:100%;height:100%;display:block}
+.catgift{position:fixed;bottom:4px;z-index:44;font-size:26px;line-height:1;border:0;background:none;padding:0;cursor:pointer;
+  animation:giftbob 1.6s ease-in-out infinite;filter:drop-shadow(0 3px 4px color-mix(in srgb,var(--pink) 50%,transparent))}
+@keyframes giftbob{50%{transform:translateY(-4px) rotate(-6deg)}}
+
+/* ---------- 🐱 the cat's page */
+.catpage{padding:16px 22px 26px;display:flex;flex-direction:column;gap:14px}
+.cp-hero{display:flex;gap:18px;align-items:center;padding:14px 18px;border-radius:22px;background:var(--panel);border:2px solid var(--line);box-shadow:var(--shadow)}
+.cp-portrait{width:150px;height:104px;flex:none;display:flex;align-items:flex-end;justify-content:center;border-radius:18px;
+  background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--pink) 22%,transparent),transparent 70%)}
+.cp-portrait .dc{width:140px;height:94px}
+.cp-id{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.cp-id h2{margin:0;font-size:24px;font-weight:900;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cp-mood{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--pink) 14%,var(--panel));border:2px solid var(--line)}
+.cp-bond{margin-top:6px;max-width:560px}
+.nbar{height:10px;border-radius:999px;background:var(--track);overflow:hidden;flex:1}
+.nbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--pink),var(--lav));transition:width .5s}
+.nbar.big{height:12px;margin-top:5px}
+.cp-acts{display:flex;flex-wrap:wrap;gap:8px}
+.cp-acts .btn.on{border-color:var(--ctp-red);background:color-mix(in srgb,var(--ctp-red) 14%,var(--panel))}
+.cp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.cp-card{padding:14px 16px;border-radius:20px;background:var(--panel);border:2px solid var(--line)}
+.cp-card.wide{grid-column:1/-1}
+.cp-card h3{margin:0 0 10px;font-size:15px;font-weight:900}
+.cp-card .hint{margin-top:8px}
+.need{display:flex;align-items:center;gap:8px;margin:7px 0;font-weight:800;font-size:13px}
+.need .ni{width:20px;text-align:center}
+.need .nn{width:56px}
+.need .nv{width:40px;text-align:right;color:var(--muted)}
+.need.low .nbar i{background:linear-gradient(90deg,var(--ctp-red),var(--ctp-peach))}
+.need.high .nbar i{background:linear-gradient(90deg,var(--ctp-green),var(--ctp-teal))}
+.need.low .nv{color:var(--ctp-red)}
+.trait{display:grid;grid-template-columns:84px 1fr 100px;align-items:center;gap:10px;margin:8px 0;font-size:12.5px;font-weight:800}
+.trait .tl{color:var(--muted);text-align:right}
+.tbar{position:relative;height:8px;border-radius:999px;background:linear-gradient(90deg,var(--track),color-mix(in srgb,var(--pink) 38%,var(--track)))}
+.tbar i{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--pink);border:2px solid var(--panel);transform:translate(-50%,-50%);
+  box-shadow:0 1px 4px color-mix(in srgb,var(--pink) 50%,transparent);transition:left .5s}
+.perks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:700;color:var(--dim)}
+.perks li{display:flex;gap:8px;align-items:baseline}
+.perks li.on{color:var(--text)}
+.perks .pl{flex:none;width:36px;font-weight:900;color:var(--muted)}
+.perks li.on .pl{color:var(--ctp-green)}
+.mems{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:700}
+.dentry{display:flex;gap:12px;padding:9px 0;border-top:2px dashed var(--line)}
+.cp-card h3 + .dentry{border-top:0;padding-top:0}
+.dentry .dd{flex:none;width:100px;font-weight:900;color:var(--muted);font-size:12.5px;padding-top:2px}
+.dentry p{margin:0;font-size:13.5px;line-height:1.5;user-select:text}
+.dentry.today .dd{color:var(--pink-2)}
+@media (max-width:900px){.cp-hero{flex-direction:column;align-items:flex-start}}
+
+/* ---------- 💬 chat */
+.chatdlg .dh{gap:10px}
+.chatmood{font-size:12.5px;font-weight:800;color:var(--muted)}
+.chatlog{height:min(46vh,380px);overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 8px;margin-bottom:10px}
+.cmsg{display:flex;gap:8px;align-items:flex-end;max-width:88%;animation:pop .3s cubic-bezier(.2,1.5,.4,1)}
+.cmsg.me{align-self:flex-end;flex-direction:row-reverse}
+.cmsg .cat{width:30px;height:30px;flex:none}
+.cmsg .cb{padding:9px 13px;border-radius:18px 18px 18px 6px;background:var(--panel2);border:2px solid var(--line);font-size:13.5px;line-height:1.45;user-select:text;overflow-wrap:anywhere}
+.cmsg.me .cb{border-radius:18px 18px 6px 18px;background:color-mix(in srgb,var(--pink) 20%,var(--panel));border-color:color-mix(in srgb,var(--pink) 45%,var(--line))}
+.cacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cmsg.typing .cb{display:flex;gap:4px;padding:12px 14px}
+.cmsg.typing .cb span{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:cbdots 1s ease-in-out infinite}
+.cmsg.typing .cb span:nth-child(2){animation-delay:.15s}
+.cmsg.typing .cb span:nth-child(3){animation-delay:.3s}
+@keyframes cbdots{50%{transform:translateY(-4px);opacity:.5}}
+.chatsugg{margin-bottom:10px}
+.chatsugg .chip{cursor:pointer}
+.chatsugg .chip:hover{border-color:var(--pink);color:var(--text)}
+
+@media (prefers-reduced-motion:reduce){
+  .dc *,.dc .dcsvg,.catgift,.dcz,.dcdust,.cmsg{animation:none!important}
+}
