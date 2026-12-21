@@ -14,6 +14,7 @@ const TABS = {};
 const SCORE_HOOKS = [];   // extra factors: fn(g, add, explain)
 const FILTER_HOOKS = [];  // extra filters: fn(g, skip) -> false to drop the game
 let FACTOR_GAIN = () => 1;   // per-factor gain (auto-tune in brain.js replaces this)
+let ODDS_BETA = () => 1;     // overall confidence (calibration in brain2.js replaces this)
 const DAY = 86400;
 const clone = o => JSON.parse(JSON.stringify(o));
 
@@ -338,7 +339,7 @@ function computeOdds() {
   ODDS = new Map(); EFF = 0; BALANCE = {tau: 1, raw: 0, target: 0};
   const N = POOL.length; if (!N) return;
   refreshRecent(); buildTaste(); buildMood(); emit("beforeOdds");
-  const c = (PREFS.mix.chaos || 0) / 100, flat = 1 - 0.6 * c, phi = 0.03 + 0.5 * c;
+  const c = (PREFS.mix.chaos || 0) / 100, flat = (1 - 0.6 * c) * ODDS_BETA(), phi = 0.03 + 0.5 * c;
   const lw = POOL.map(g => Math.log(Math.max(score(g).w, 1e-12)) * flat);
   let mx = -Infinity; for (const l of lw) if (l > mx) mx = l;
   const effAt = tau => { let s1 = 0, s2 = 0; for (const l of lw) { const e = Math.exp(tau * (l - mx)); s1 += e; s2 += e * e; } return s1 * s1 / s2; };

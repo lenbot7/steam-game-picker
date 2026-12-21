@@ -8,9 +8,11 @@
 <link rel="stylesheet" href="/static/fx.css">
 <link rel="stylesheet" href="/static/plus.css">
 <link rel="stylesheet" href="/static/brain.css">
+<link rel="stylesheet" href="/static/brain2.css">
 <link rel="stylesheet" href="/static/silly.css">
 <link rel="stylesheet" href="/static/sillier.css">
 <link rel="stylesheet" href="/static/toybox.css">
+<link rel="stylesheet" href="/static/silliest.css">
 <script>
 /* Catppuccin palettes — https://catppuccin.com/palette */
 const CTP = {
@@ -239,15 +241,15 @@ try { applyTheme(JSON.parse(localStorage.getItem("theme") || "null")); } catch {
       <div class="row" style="flex-wrap:wrap">
         <button class="btn small danger" data-clear-what="history">🧹 Clear history</button>
         <button class="btn small danger" data-clear-what="votes">🧹 Clear votes</button>
-        <button class="btn small danger" data-clear-what="learning">🧹 Forget what it learned</button>
+        <button class="btn small danger" data-clear-what="learning" title="Skips, tag learning, matchups, ratings, auto-tune, calibration, session habits, reroll reasons and beaten games">🧹 Forget what it learned</button>
         <button class="btn small danger" data-clear-what="played">🧹 Clear play log</button>
         <button class="btn small danger" data-clear-what="queue">🧹 Clear queue</button>
         <button class="btn small danger" data-clear-what="labels">🧹 Clear labels &amp; notes</button>
-        <button class="btn small danger" data-clear-what="trophies">🧹 Reset trophies &amp; stats</button>
+        <button class="btn small danger" data-clear-what="trophies" title="Trophies, stats, stickers, treats, eggs, critters and mini-game high scores">🧹 Reset trophies &amp; stats</button>
       </div>
       <div class="hint">Click twice to confirm. Each one only clears its own thing; favorites and hidden games are kept.</div>
       <div class="row" style="margin-top:8px"><button class="btn small danger" data-clear-what="everything">💥 Reset everything</button></div>
-      <div class="hint">Wipes votes, history, learning (matchups, ratings and auto-tune too), play log, queue, labels, notes, favorites, hidden games, saved vibes, trophies and stats. Keeps your Steam account, API key, theme, visual mode and your cat’s name and hat. Tip: <b>Export backup</b> first!</div>
+      <div class="hint">Wipes votes, history, learning (matchups, ratings, auto-tune, calibration, session habits and reroll reasons too), play log, queue, labels, notes, favorites, hidden games, saved vibes, trophies and stats (stickers, treats, critters and mini-game scores too). Keeps your Steam account, API key, theme, visual mode and your cat’s name, hat and settings. Tip: <b>Export backup</b> first!</div>
     </div>
     <div class="field">
       <label>Fun stuff</label>
@@ -307,9 +309,11 @@ try { applyTheme(JSON.parse(localStorage.getItem("theme") || "null")); } catch {
 <script src="/static/extras.js"></script>
 <script src="/static/plus.js"></script>
 <script src="/static/brain.js"></script>
+<script src="/static/brain2.js"></script>
 <script src="/static/silly.js"></script>
 <script src="/static/sillier.js"></script>
 <script src="/static/toybox.js"></script>
+<script src="/static/silliest.js"></script>
 <script>init().catch(e => { document.body.innerHTML = `<div style="padding:40px;font-weight:800">Couldn't start :( ${esc(e.message)}</div>`; });</script>
 </body>
 </html>

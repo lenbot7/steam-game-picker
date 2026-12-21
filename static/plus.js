@@ -47,7 +47,11 @@ const SHORT_T = ["Roguelike", "Roguelite", "Arcade", "Puzzle", "Racing", "Card G
   "Score Attack", "Shoot 'Em Up", "Bullet Hell", "Platformer", "Casual", "Action Roguelike", "Short", "Local Multiplayer"];
 const LONG_T = ["RPG", "JRPG", "CRPG", "Open World", "Story Rich", "Grand Strategy", "4X", "City Builder", "MMORPG", "Massively Multiplayer", "Survival",
   "Colony Sim", "Sandbox", "Metroidvania", "Souls-like", "Simulation", "Management", "Automation", "Base Building", "Exploration"];
-function TN() { return (PREFS.tonight = Object.assign({time: "any", moods: [], friends: "any"}, PREFS.tonight || {})); }
+function TN() {
+  const t = PREFS.tonight = PREFS.tonight || {};
+  if (!t.time) t.time = "any"; if (!Array.isArray(t.moods)) t.moods = []; if (!t.friends) t.friends = "any";
+  return t;
+}
 function sessionFit(g) {
   const T = traitsOf(g); let s = 0, n = 0;
   for (const t of SHORT_T) if (T.has(t)) { s++; n++; }

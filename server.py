@@ -555,6 +555,17 @@ def demo_library():
             "short_description": "A made-up demo game about %s and %s." % (
                 rnd.choice(tags).lower(), rnd.choice(b).lower()),
         }
+    # release dates come from their own random stream, so the rest of the demo stays the same
+    months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    for appid in base:
+        m, drnd = meta[str(appid)], random.Random(appid)
+        m["release_date"] = "%d %s, %d" % (drnd.randint(1, 28), months[drnd.randrange(12)], m["release_year"])
+    # the most played demo game has its birthday today, so the 🎂 banner shows up in the demo
+    today = time.localtime()
+    star = max(base, key=lambda i: base[i]["playtime"])
+    m = meta[str(star)]
+    m["release_year"] = min(m["release_year"], today.tm_year - 3)
+    m["release_date"] = "%d %s, %d" % (today.tm_mday, months[today.tm_mon - 1], m["release_year"])
     ids = list(base)
     cols = [{"id": "favorite", "name": "Favorites", "apps": rnd.sample(ids, 12)},
             {"id": "uc-1", "name": "Backlog", "apps": rnd.sample(ids, 30)},

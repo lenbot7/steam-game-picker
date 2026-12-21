@@ -34,7 +34,7 @@ $key = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\SteamGamePicke
 New-Item -Path $key -Force | Out-Null
 Set-ItemProperty $key DisplayName $name
 Set-ItemProperty $key DisplayIcon "$exe,0"
-Set-ItemProperty $key DisplayVersion '5.2.0'
+Set-ItemProperty $key DisplayVersion '6.0.0'
 Set-ItemProperty $key Publisher 'Steam Game Picker'
 Set-ItemProperty $key InstallLocation $dest
 Set-ItemProperty $key UninstallString "powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$uninstall`""

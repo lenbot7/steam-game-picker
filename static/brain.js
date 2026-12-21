@@ -26,7 +26,11 @@ const catNameOr = () => (PREFS.cat && PREFS.cat.name) || "The cat";
    with a little weight decay pulling every gain back toward ×1.        */
 const TUNE_SKIP = new Set(["votes", "tonight", "variety", "chaos"]);
 const TUNE_LO = Math.log(0.5), TUNE_HI = Math.log(1.7), TUNE_ETA = 0.05, TUNE_L2 = 0.002;
-function tuneState() { return (PREFS.autotune = Object.assign({on: true, g: {}, n: 0}, PREFS.autotune || {})); }
+function tuneState() {
+  const T = PREFS.autotune = PREFS.autotune || {};
+  if (!("on" in T)) T.on = true; if (!T.g) T.g = {}; if (!T.n) T.n = 0;
+  return T;
+}
 FACTOR_GAIN = k => { const T = PREFS.autotune; return T && T.on !== false && T.g && T.g[k] ? Math.exp(T.g[k]) : 1; };
 
 function tuneFeatures(g) {

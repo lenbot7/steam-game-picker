@@ -4,7 +4,9 @@ the little ^ menu next to the clock).
 
 · Left-click the cat to open the picker. Right-click for the menu:
   pick a game without opening the window, play it, a fortune cookie,
-  pet the cat, a game-night reminder, start with Windows, quit.
+  pet or feed the cat, a game-night reminder, start with Windows, quit.
+· Notes from the page (an egg ready to hatch, a water break in a long
+  session) pop up as Windows notifications while the window is hidden.
 · Closing the window keeps the app in the tray (can be turned off).
 
 Needs pystray + Pillow. Without them the app simply runs without a tray icon.
@@ -103,11 +105,13 @@ class Tray:
         self.quitting = False
         self.visible = True
         self.cat_name = "the cat"
+        self.treats = None         # the cat's treats, shown in the menu
         self.maxed = True          # the window starts maximized
         self.minimized = False
 
     def on_loaded(self):
         self.cat_name = self.js("catName()", "the cat") or "the cat"
+        self.treats = self.js("window.trayApi && trayApi.treats ? trayApi.treats() : null")
         self.refresh()
 
     # -- page helpers
@@ -211,6 +215,26 @@ class Tray:
         self.cat_name = r.get("name") or self.cat_name
         self.notify(r.get("text") or "purrrr 💗", "🐱 " + (r.get("name") or "Your cat"))
 
+    def feed(self, *_):
+        r = self.js("trayApi.feed()", {}) or {}
+        self.cat_name = r.get("name") or self.cat_name
+        if isinstance(r.get("treats"), int):
+            self.treats = r["treats"]
+            self.refresh()
+        self.notify(r.get("text") or "nom nom 🐟", "🐟 " + (r.get("name") or "Your cat"))
+
+    def check_page(self):
+        """Every 30 s: show notes the page left for us, and keep the treat count fresh."""
+        notes = self.js("window.trayApi && trayApi.inbox ? trayApi.inbox() : []", [])
+        for n in notes if isinstance(notes, list) else []:
+            if isinstance(n, dict) and n.get("text"):
+                self.notify(n["text"], n.get("title") or "Steam Game Picker")
+                time.sleep(1)
+        t = self.js("window.trayApi && trayApi.treats ? trayApi.treats() : null")
+        if isinstance(t, int) and t != self.treats:
+            self.treats = t
+            self.refresh()
+
     def toggle(self, key):
         def run(*_):
             self.settings[key] = not self.settings.get(key)
@@ -240,6 +264,7 @@ class Tray:
     def reminder_loop(self):
         while not self.quitting:
             time.sleep(30)
+            self.check_page()
             s = self.settings
             if not s.get("reminder"):
                 continue
@@ -269,6 +294,7 @@ class Tray:
             Item("🧸 Toy box", self.toybox),
             Item("🥠 Fortune cookie", self.fortune),
             Item(lambda _: "🐱 Pet %s" % self.cat_name, self.pet),
+            Item(lambda _: "🐟 Feed %s%s" % (self.cat_name, " (%d left)" % self.treats if isinstance(self.treats, int) else ""), self.feed),
             Menu.SEPARATOR,
             Item("🔔 Game-night reminder", Menu(
                 Item("Remind me", self.toggle("reminder"), checked=lambda _: bool(self.settings.get("reminder"))),

@@ -4,6 +4,56 @@ A cute desktop app that picks a game for you from your Steam library: everything
 what's installed. Filters decide which games are **in the hat**. Your votes and the vibe mixer
 decide the **odds**.
 
+## New in 6.0
+
+**A smarter cat** (the odds):
+
+- **🤔 Why the reroll?** After *Nah, another*, a little row asks why: *not this game*, *not this kind of
+  game*, *too long tonight*, *too short*, *not installed* or *already beat it*. Each answer teaches
+  something different. The short-term ones (quicker games, installed only) show as pills on the Tonight
+  bar for a few hours, and *already beat it* marks the game as finished
+- **👀 What you actually play counts.** If the cat picked one game and you played another, the one you
+  played wins a half-weight matchup, and auto-tune learns from it too
+- **🎯 Calibration.** When you play something within a few hours of asking, the cat checks where that
+  game sat in its odds. If your plays keep landing near the top, it gets bolder; if not, it spreads the
+  odds out. The Odds tab shows how it's doing, and *Tune odds* can turn it off or reset it
+- **⏳ Session habits.** Games you lose track of time in get a boost, and games you bounce off within
+  minutes get less
+- **🆕 New arrivals** get a boost for a couple of weeks, with a banner to pick one
+- **🏢 Studios.** If you love a studio's games, its other games get a nudge ("By X, who made Y")
+- **🏁 Home stretch.** Games you're most of the way through get a push to finish
+- **💤 Just played.** A game you played an hour ago cools down for the rest of the evening
+- **🔗 What comes next.** It learns what you tend to play after what ("After Souls-like you often go for Cozy")
+- *My taste* shows all of it under *🔬 More the cat has figured out*
+
+**Lots more silly:**
+
+- **🐟 Treats.** Earn them by playing, rating sessions, picking, catching ducks and zoomies, and winning
+  toy box games. Feed the cat in the toy box (*Cat care*) or from the tray. Feed it a lot and it gets
+  chonky (5 levels, it wears off)
+- **🥚 Eggs and critters.** Picks, plays and snacks warm an egg. Hatch it for one of 18 critters (some
+  rare, a few legendary, and the odd ✨ shiny one). Make one your buddy and it sits next to the cat
+- **🐾 Swat** spin style: seven games on a table, and the cat knocks them off one by one
+- **🔊 The cat reads your pick out loud** (Settings → Your cat)
+- **🧸 6 new toys:** 💌 love letters and breakup notes to your games, 🔤 name scramble, 📈 more or less
+  (which have you played more?), 🔮 a daily gaming horoscope (its lucky game gets a small boost),
+  🎹 meowsic (8 cat keys, `A`–`K`) and 🧾 a receipt for your month
+- **🎁 Your year in paws:** a recap of your year, in Stats (and as a banner in December)
+- **🐈 Zoomies:** now and then the cat sprints across the screen. Catch it for treats
+- **🎂 Game birthdays:** on a game's release anniversary it gets a banner and a small boost
+- **🧠 Cat IQ:** how much the cat has learned about you, at the top of *My taste*
+- **💧 Water breaks:** every 90 minutes of a live session, a gentle reminder (a Windows notification if
+  you're in the game)
+- **🫥 Screensaver:** after 6 minutes away, the cat bounces around the screen. Will it hit the corner?
+- **🎆 New Year:** a countdown on New Year's Eve and fireworks at midnight
+- Lots more things for the cat to say about its picks, 5 new hats, and 23 more trophies (84 in all)
+- **Tray:** *🐟 Feed the cat* in the menu, and egg and water-break reminders pop up as notifications
+
+**Resets cover all of it.** *Forget what it learned* also clears calibration, session habits, reroll
+reasons and beaten games. *Reset trophies & stats* also clears treats, eggs, critters and mini-game
+scores. *Reset everything* clears both, and still keeps your API key and your cat's name and hat.
+Zoomies, the screensaver and water breaks can each be turned off in Settings → Your cat.
+
 ## New in 5.2
 
 - **Opens maximized**, like pressing the □ button. Bringing it back from the tray keeps it the size you left it
@@ -144,9 +194,10 @@ Each game in the hat gets a weight, and the weight sets its odds:
   "Shown 2 h ago ×0.3". The **Odds** tab ranks the whole hat, and **My taste** lists all your votes,
   with suggestions based on what you play most.
 - **Start fresh:** Settings has *Clear history*, *Clear votes*, *Forget what it learned* (this includes
-  matchup ratings, session ratings and auto-tune), *Clear play log*, *Clear queue*, *Clear labels & notes*,
-  *Reset trophies & stats* and a big *Reset everything* (it keeps your account, API key, theme, visual
-  mode and your cat's name and hat). History, My taste and Play later have their own buttons too, and the Tonight bar has a *reset* link. Click twice to confirm.
+  matchup ratings, session ratings, auto-tune, calibration, session habits, reroll reasons and beaten games),
+  *Clear play log*, *Clear queue*, *Clear labels & notes*, *Reset trophies & stats* (stickers, treats, eggs,
+  critters and mini-game scores too) and a big *Reset everything* (it keeps your account, API key, theme,
+  visual mode and your cat's name, hat and settings). History, My taste and Play later have their own buttons too, and the Tonight bar has a *reset* link. Click twice to confirm.
 
 ## Features
 
@@ -184,9 +235,9 @@ Each game in the hat gets a weight, and the weight sets its odds:
 - **🏷️ Your own labels and 📝 notes** on any game. Labels work as filters and can be voted on
 - **🔒 No take-backs:** after a pick, rerolls are locked for N minutes (there's an "I really can't" escape hatch)
 - **📊 Stats & trophies:** totals, most played, hours by genre and tag, backlog by genre, your
-  cat-sona (copy it to share), fun facts, a matchup leaderboard, and 51 trophies to unlock
+  cat-sona (copy it to share), fun facts, a matchup leaderboard, your year in paws, and 84 trophies to unlock
 - **🐱 Your cat:** it has a name (change it in Settings), comments on picks and rerolls, naps when you're
-  away, and purrs when you click it. It has limits, though. It can wear 13 hats, unlocked by trophies,
+  away, and purrs when you click it. It has limits, though. It can wear 18 hats, unlocked by trophies,
   the season and a few secrets. Turn off *Chatty* if you'd like it quiet
 - **🥠 Fortune cookies** (`C`), sometimes with a game from your library in them
 - **🔮 Ask the cat** (`A`): yes/no questions, and if you name a game it checks that game's real odds
@@ -198,7 +249,7 @@ Each game in the hat gets a weight, and the weight sets its odds:
   trail), 🤪 Silly (googly-eyed cat, Comic Sans, a duck announcer, emoji rain), 🍵 Chill (no
   animation at all) and 🕹️ Retro (a pixel cat, pixel fonts and shadows, CRT lines and chiptune
   sounds). Button labels change with the mode, too
-- **Spin styles:** 🎰 reel, 🎡 wheel of fortune, or ⚡ instant. **Sound effects** are made on the fly
+- **Spin styles:** 🎰 reel, 🎡 wheel of fortune, 🐾 swat, or ⚡ instant. **Sound effects** are made on the fly
   (no audio files) and change with the visual mode, with a volume slider
 - **One-click actions:** Play, Install, open in Steam, store page
 - **Favorite** or **Never suggest** a game. Hidden games can be brought back from the *Hidden* tab
@@ -216,6 +267,8 @@ Each game in the hat gets a weight, and the weight sets its odds:
 
 Right-click the cat by the clock for the menu. If you don't see it, click the **^** arrow; you can drag
 the cat out onto the taskbar to keep it visible. *Start with Windows* starts the app quietly in the tray.
+From the menu you can also pet or feed the cat, and reminders (an egg ready to hatch, a water break)
+show up as Windows notifications while the window is hidden or a game has focus.
 
 ## Other ways to run
 
