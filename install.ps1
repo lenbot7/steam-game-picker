@@ -15,6 +15,9 @@ Start-Sleep -Milliseconds 300
 if (Test-Path $dest) { Remove-Item $dest -Recurse -Force }
 New-Item -ItemType Directory -Path (Split-Path $dest) -Force | Out-Null
 Copy-Item -Path $Source -Destination $dest -Recurse
+# Files from a downloaded zip carry Windows' "from the internet" mark, and .NET then refuses to
+# load the app's DLLs ("Failed to resolve Python.Runtime.Loader.Initialize"). Clear it.
+Get-ChildItem -Path $dest -Recurse -File | Unblock-File
 
 $exe = Join-Path $dest "$name.exe"
 $shell = New-Object -ComObject WScript.Shell

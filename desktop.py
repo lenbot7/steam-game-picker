@@ -51,6 +51,25 @@ def window_color():
     return BASE.get(theme.get("dark", "mocha"), BASE["mocha"]) if dark else BASE["latte"]
 
 
+def unblock_downloaded_files():
+    """Files unzipped from a download carry Windows' "from the internet" mark (a Zone.Identifier
+    stream), and .NET won't load a marked DLL, so the window fails with "Failed to resolve
+    Python.Runtime.Loader.Initialize". Remove the mark from the app's own DLLs before opening it."""
+    if not (sys.platform.startswith("win") and getattr(sys, "frozen", False)):
+        return
+    base = Path(getattr(sys, "_MEIPASS", Path(sys.executable).parent))
+    probe = base / "pythonnet" / "runtime" / "Python.Runtime.dll"
+    if probe.exists() and not os.path.exists(str(probe) + ":Zone.Identifier"):
+        return   # not marked: nothing to do (the usual case after the installer)
+    for root, _dirs, files in os.walk(base):
+        for f in files:
+            if f.lower().endswith((".dll", ".pyd", ".exe")):
+                try:
+                    os.remove(os.path.join(root, f) + ":Zone.Identifier")
+                except OSError:
+                    pass
+
+
 def already_running(port=8765):
     """If the app is already open (say, in the tray), ask it to show its window."""
     import json
@@ -71,6 +90,7 @@ def main():
     if already_running():
         return
     srv, url = server.start_server(demo=demo, port=8765)
+    unblock_downloaded_files()
     try:
         import webview  # pywebview
     except ImportError:
