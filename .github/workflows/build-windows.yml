@@ -1,5 +1,7 @@
-# Builds the Windows app on every push to main (and on v* tags, or by hand from the Actions tab).
-# Download it from the run's page under "Artifacts", unzip, then double-click "Install Steam Game Picker.bat".
+# Builds the Windows app on every push to main (and on v* tags, or by hand from the Actions tab),
+# then publishes it as a GitHub release: v<version> from install.ps1's DisplayVersion. Pushing again
+# with the same version replaces that release, so there's one up-to-date release per version.
+# Download the zip from the Releases page, unzip, then double-click "Install Steam Game Picker.bat".
 name: Build Windows app
 on:
   workflow_dispatch:
@@ -9,6 +11,8 @@ on:
 concurrency:            # a newer push cancels an older build that's still running
   group: build-${{ github.ref }}
   cancel-in-progress: true
+permissions:
+  contents: write       # to create releases
 jobs:
   build:
     runs-on: windows-latest
@@ -27,3 +31,26 @@ jobs:
         with:
           name: Steam-Game-Picker-windows
           path: dist/Steam Game Picker
+      - name: Publish a GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ver = [regex]::Match((Get-Content install.ps1 -Raw), "DisplayVersion '([^']+)'").Groups[1].Value
+          if ("${{ github.ref_type }}" -eq "tag") { $tag = "${{ github.ref_name }}" } else { $tag = "v$ver" }
+          $zip = "Steam-Game-Picker-$ver-windows.zip"
+          Compress-Archive -Path "dist/Steam Game Picker" -DestinationPath $zip
+          # notes: the README's "New in X.Y" section, plus how to install
+          $mm = ($ver -split '\.')[0..1] -join '.'
+          $m = [regex]::Match((Get-Content README.md -Raw), "(?s)## New in $([regex]::Escape($mm))\r?\n(.*?)(?=\r?\n## )")
+          $notes = if ($m.Success) { $m.Groups[1].Value.Trim() } else { "Steam Game Picker $ver" }
+          $notes += "`n`n**Install:** download $zip below, unzip it, then double-click ``Install Steam Game Picker.bat``. Windows may say it protected your PC because the app isn't signed: click More info, then Run anyway.`n`nBuilt from ${{ github.sha }}."
+          Set-Content notes.md $notes -Encoding utf8
+          # same version again from main: replace the old release so the tag points at this build
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            if ("${{ github.ref_type }}" -eq "tag") { gh release upload $tag $zip --clobber; exit $LASTEXITCODE }
+            gh release delete $tag --cleanup-tag --yes
+          }
+          gh release create $tag $zip --title "Steam Game Picker $ver" --notes-file notes.md --target "${{ github.sha }}" --latest
+          exit $LASTEXITCODE
